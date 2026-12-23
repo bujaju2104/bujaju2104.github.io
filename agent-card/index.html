@@ -41,7 +41,7 @@ h1,h2,p,ol,ul{margin:0;padding:0;list-style:none}a{color:inherit}button,input,te
 <div id="top"><div id="tabs" role="tablist" aria-label="명함 탭"></div><div id="ctl"><span id="rg">예시 지역, 양천구</span><button id="pp">일시정지</button><button id="edit">편집</button></div></div>
 <div id="rail" tabindex="-1">
 <style>
-#s1{padding-bottom:0;overflow:hidden}#s1 .of{font-weight:700;position:absolute;left:20px;top:72px;max-width:52%;line-height:1.35}#s1 .of small{display:block;font-size:14px;font-weight:500}
+#s1{padding-bottom:0;overflow:hidden}#s1 .of{font-weight:700;position:absolute;left:20px;top:72px;max-width:calc(100% - 200px);overflow-wrap:anywhere;line-height:1.35}#s1 .of small{display:block;font-size:14px;font-weight:500}
 #pic{position:absolute;right:20px;top:152px;width:min(42%,176px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0003}
 .on #pic{animation:sl .8s cubic-bezier(.2,.85,.2,1) both}
 #pic img,#pic video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.on #pic img{animation:z 7s linear both}@keyframes z{to{transform:scale(1.09)}}
@@ -100,19 +100,19 @@ dialog{border:0;padding:0;width:100%;max-width:480px;max-height:88dvh;margin:aut
 </style>
 <div id="to" role="status" hidden><span id="tt"></span><button id="tb">확인하기</button></div><div id="dock"><a id="d1">전화</a><a id="d2">문자</a><button id="d3">명함 보내기</button></div>
 </div>
-<dialog id="snd" aria-label="명함 보내기"><div class="in"><div class="hd"><h2>명함 보내기</h2><button data-x>닫기</button></div><div class="law" id="lw1"></div><img id="kk" alt="카톡으로 보낼 명함 이미지"><button id="ki" class="big1"><span data-cl>이미지 저장하고 글 복사</span><span data-w>카톡으로 명함 보내기</span></button><p class="cap" id="kn" role="status" style="margin:6px 0 14px"><span data-cl>카톡 대화창에서 앨범 사진을 보내고, 글을 붙여넣어요.</span><span data-w>카카오톡과 받을 사람을 고르면 명함 이미지가 함께 가요.</span></p><textarea id="msg" aria-label="보낼 내용"></textarea><div class="two"><button class="pri" id="cp">내용 복사</button><a id="sm">문자로 보내기</a></div><p class="src" id="cpn">글만 따로 보낼 때 쓰세요.</p><p style="font-size:18px;font-weight:800;margin:26px 0 10px">움직이는 명함 (영상)</p><canvas id="mv" width="720" height="1280" aria-label="움직이는 명함 미리보기"></canvas><button id="ms" class="pri" style="width:100%;border:0;border-radius:14px;min-height:52px;font-weight:700;background:var(--p);color:var(--on)"><span data-cl>움직이는 명함 저장</span><span data-w>움직이는 명함 만들기</span></button><p class="cap" id="mt" role="status" style="margin:6px 0 16px">저장한 영상을 카톡 대화창에 사진처럼 보내면 돼요.</p></div></dialog>
+<dialog id="snd" aria-label="명함 보내기"><div class="in"><div class="hd"><h2>명함 보내기</h2><button data-x>닫기</button></div><div class="law" id="lw1"></div><img id="kk" alt="카톡으로 보낼 명함 이미지"><button id="ki" class="big1"><span data-cl>이미지 저장하고 글 복사</span><span data-w id="kt">명함 공유하기</span></button><button id="kd" class="nb" data-w style="background:var(--soft)">명함 이미지 다운받기</button><p class="cap" id="kn" role="status" style="margin:6px 0 14px"><span data-cl>카톡 대화창에서 앨범 사진을 보내고, 글을 붙여넣어요.</span><span data-w>카카오톡과 받을 사람을 고르면 명함 이미지가 함께 가요.</span></p><textarea id="msg" aria-label="보낼 내용"></textarea><div class="two"><button class="pri" id="cp">내용 복사</button><a id="sm">문자로 보내기</a></div><p class="src" id="cpn">글만 따로 보낼 때 쓰세요.</p><p style="font-size:18px;font-weight:800;margin:26px 0 10px">움직이는 명함 (영상)</p><canvas id="mv" width="720" height="1280" aria-label="움직이는 명함 미리보기"></canvas><div class="two"><button id="ms" class="pri">동영상 다운받기</button><button id="mz" data-w>동영상 공유하기</button></div><p class="cap" id="mt" role="status" style="margin:6px 0 16px">누르면 15초 동안 영상을 만들어요. 화면을 켜 두세요.</p></div></dialog>
 <dialog id="hw" aria-label="사용방법"><div class="in"><div class="hd"><h2 style="line-height:1.3">문멘토프라퍼티 부를 이루는 명함<br><span class="cap" style="font-size:15px;font-weight:500">사용방법</span></h2><button data-x>닫기</button></div><ol class="st">
-<li><b>명함 만들기</b><span data-cl>첫 화면의 네모 칸을 눌러 옛 명함 사진을 골라요. 글자와 얼굴 사진이 자동으로 채워져요.</span><span data-w>오른쪽 위 "내 명함 만들기"를 눌러 등록증에 적힌 대로 채우고 얼굴 사진을 골라요.</span></li>
+<li><b>명함 만들기</b>첫 화면의 네모 칸을 눌러 종이 명함 사진을 골라요. 글자와 얼굴 사진이 자동으로 채워져요. 명함만 화면에 꽉 차게, 똑바로 찍어야 잘 읽혀요.</li>
 <li><b>고치기</b>오른쪽 위 "편집"에서 글자, 색, 블로그와 유튜브 주소를 바꿔요. 저장은 자동으로 돼요.</li>
 <li><b>법 표시 점검</b>편집 화면의 "확인" 줄을 모두 채워요. 다 채우면 "테스트용" 표시가 사라져요.</li>
-<li><b>카톡으로 보내기</b>아래 "명함 보내기"를 눌러요. <span data-cl>"이미지 저장하고 글 복사"를 누른 뒤 카톡 대화창에서 앨범 사진을 보내고, 글을 붙여넣어요.</span><span data-w>"카톡으로 명함 보내기"를 누르고 카카오톡과 받을 사람을 골라요. 명함 이미지가 함께 가요.</span></li>
-<li><b>움직이는 명함 보내기</b>"명함 보내기"에서 "움직이는 명함"을 누르고 15초 기다리면 영상이 만들어져요.</li>
+<li><b>카톡으로 보내기</b>아래 "명함 보내기"를 눌러요. <span data-cl>"이미지 저장하고 글 복사"를 누른 뒤 카톡 대화창에서 앨범 사진을 보내고, 글을 붙여넣어요.</span><span data-w>"명함 공유하기"를 누르고 카카오톡과 받을 사람을 골라요. 명함 이미지가 함께 가요. "명함 이미지 다운받기"로 저장할 수도 있어요.</span></li>
+<li><b>움직이는 명함 보내기</b>"명함 보내기" 아래쪽에서 "동영상 다운받기"나 "동영상 공유하기"를 누르고 15초 기다리면 돼요.</li>
 <li><b>내 사무소 링크 만들기</b>손님이 누르면 바로 열리는 주소예요. 깃허브(github.com)에 가입하고 <b style="display:inline;font-size:inherit">card</b>라는 공개 저장소를 만들어요. 편집의 "깃허브 명함 주소"에 https://내아이디.github.io/card/ 를 적고, 맨 아래 1번과 2번 파일을 받아 저장소에 올려요. Settings, Pages에서 main을 고르고 Save를 누르면 몇 분 뒤 열려요.</li>
 <li><b>다른 소장님 명함</b><span data-cl>편집 맨 아래 "새 명함 만들기"를 누르면 빈 명함에서 다시 시작해요.</span><span data-w>같은 링크를 드리면 돼요. 소장님 휴대폰에서는 빈 명함으로 열리고, 적은 내용은 그 휴대폰에만 남아요.</span></li></ol>
 <button class="pri" id="hg" style="width:100%;border:0;border-radius:14px;min-height:52px;font-weight:700;background:var(--p);color:var(--on)">명함 만들기 시작</button></div></dialog>
 <dialog id="ed" aria-label="명함 편집"><div class="in"><div class="hd"><h2>내 명함 만들기</h2><span style="display:flex;gap:6px"><button id="hb">사용방법</button><button data-x>완료</button></span></div>
 <p class="cap">등록증을 보고 그대로 적어 주세요. 입력하면 명함에 바로 보여요. 저장은 자동으로 돼요.</p>
-<div class="law" id="au" data-cl><b>옛 명함으로 자동 작성</b><p class="cap">종이 명함 사진이나 명함 이미지를 올리면 클로드가 읽고 빈칸을 채워요. 앞뒷면 2장까지 돼요.</p>
+<div class="law" id="au"><b>옛 명함으로 자동 작성</b><p class="cap">종이 명함 사진이나 명함 이미지를 올리면 글자를 읽어 빈칸을 채워요. 앞뒷면 2장까지 돼요.<span data-w> 사진은 밖으로 보내지 않고 이 휴대폰 안에서만 읽어요.</span></p>
 <label for="fc" id="fcl" class="pri" style="font-size:16px;cursor:pointer;margin-top:10px">명함 사진 올리기</label><input type="file" id="fc" accept="image/jpeg,image/png,image/webp" multiple class="vh"><p id="as" role="status" style="font-size:15px;margin-top:8px"></p><button id="un" hidden style="border:0;border-radius:14px;padding:0 16px;font-weight:700;background:var(--bg)">자동 작성 취소</button></div><div class="law" id="lw2"></div><label class="ck" for="k1"><input type="checkbox" id="k1">전화번호는 구청에 신고한 번호가 맞아요</label><label class="ck" for="k2"><input type="checkbox" id="k2">사진과 AI 영상 사용에 본인이 동의했어요</label><p style="font-size:14px;font-weight:600;margin-top:14px">색 조합 <span class="cap" id="cn"></span></p><div class="sw" id="sw"></div>
 <label for="fph">프로필 사진<input type="file" id="fph" accept="image/*"></label>
 <label for="fvd">소개 영상 (AI 아바타 mp4, 미리보기용)<input type="file" id="fvd" accept="video/*"></label>
@@ -176,7 +176,7 @@ const mark=(x,W,h)=>{x.save();x.globalAlpha=1;x.fillStyle='#151314';x.fillRect(W
 const dl=(name,b)=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=name;document.body.append(l);l.click();l.remove()};
 const put=async(name,b)=>{if(WEB){dl(name,b);return}if(!dn)throw 0;await dn.save({filename:name,data:b})};
 let kb=null;
-async function sendCard(){const st=$('kn'),t=$('msg').value,b=kb||await kpng(),f=new File([b],'card.png',{type:'image/png'});
+async function sendCard(){if(BAKED){const u=cardUrl();if(navigator.share){try{await navigator.share({title:of()+' '+S.name,url:u})}catch{}}else{try{await navigator.clipboard.writeText(u);$('kn').textContent='명함 주소를 복사했어요. 카톡에 붙여넣으세요.'}catch{$('kn').textContent='주소를 길게 눌러 복사하세요. '+u}}return}const st=$('kn'),t=$('msg').value,b=kb||await kpng(),f=new File([b],'card.png',{type:'image/png'});
  let cp=false;const c=navigator.clipboard?.writeText(t).then(()=>cp=true).catch(()=>{});
  if(WEB&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:t});await c;st.textContent='보냈으면 끝이에요. 글이 빠졌다면 대화창에 붙여넣으세요. 글은 복사해 뒀어요.'}catch(e){if(e.name!=='AbortError'){dl('card.png',b);st.textContent='이미지를 저장했어요. 카톡 앨범에서 골라 보내세요.'}}return}
  try{await put('card.png',b);await c;st.textContent=(WEB?'이미지를 내려받았어요. ':'이미지를 저장했어요. ')+'카톡 대화창에서 사진을 보내고'+(cp?', 복사된 글을 붙여넣으세요.':', 아래 글을 복사해 붙여넣으세요.')}catch{st.textContent='이미지를 저장하지 못했어요. 위 이미지를 길게 눌러 저장해 보세요.'}}
@@ -204,16 +204,21 @@ function vframe(x,t){const W=720,H=1280,q=pal(),INK='#151314',W8='#ffffff',FF='P
  if(left)mark(x,W,76)}
 let vr=0,rec=false;const mvx=$('mv').getContext('2d');
 function vloop(){cancelAnimationFrame(vr);const t0=performance.now(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;(function f(n){if(!$('snd').open||rec)return;vframe(mvx,calm?3.5:((n-t0)/1000)%vlen());if(!calm)vr=requestAnimationFrame(f)})(t0)}
-let vf=null;const msl=$('ms').innerHTML;
-$('ms').onclick=async()=>{if(vf){try{await navigator.share({files:[vf]})}catch(e){if(e.name!=='AbortError')dl(vf.name,vf)}return}const st=$('mt'),ty=['video/mp4;codecs=avc1.42E01F','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder?.isTypeSupported?.(m));if(!ty||!$('mv').captureStream){st.textContent='이 화면에서는 영상을 만들 수 없어요. 크롬에서 열거나 아래 이미지를 보내 주세요.';return}
- rec=true;$('ms').disabled=true;try{const D_=vlen(),r=new MediaRecorder($('mv').captureStream(30),{mimeType:ty,videoBitsPerSecond:5e6}),ch=[];r.ondataavailable=e=>e.data.size&&ch.push(e.data);const end=new Promise(z=>r.onstop=z);vframe(mvx,0);r.start();const t0=performance.now();
+let vf=null;
+const shareV=async()=>{try{await navigator.share({files:[vf]})}catch(e){if(e.name==='AbortError')return;dl(vf.name,vf);$('mt').textContent='바로 공유가 안 돼서 다운받았어요. 카톡에서 앨범이나 파일로 골라 보내세요.'}};
+$('ms').onclick=async()=>{if(!vf&&!await film())return;try{await put(vf.name,vf);$('mt').textContent=vf.type==='video/mp4'?'동영상을 다운받았어요. 카톡 대화창에서 앨범이나 파일로 골라 보내세요.':'동영상을 다운받았어요. 이 휴대폰은 webm으로만 만들어져서 카톡에서 안 열릴 수 있어요.'}catch{$('mt').textContent='동영상을 저장하지 못했어요. 다시 눌러 저장을 허용해 주세요.'}};
+$('mz').onclick=async()=>{if(vf){shareV();return}if(await film()){$('mz').textContent='지금 공유하기';$('mt').textContent='동영상이 준비됐어요. "지금 공유하기"를 눌러 카톡을 고르세요.'}};
+async function film(){const st=$('mt'),ty=['video/mp4;codecs=avc1.42E01F','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder?.isTypeSupported?.(m));if(!ty||!$('mv').captureStream){st.textContent='이 화면에서는 영상을 만들 수 없어요. 크롬에서 열거나 위의 이미지를 보내 주세요.';return false}
+ let ok=false;rec=true;$('ms').disabled=$('mz').disabled=true;try{const D_=vlen(),r=new MediaRecorder($('mv').captureStream(30),{mimeType:ty,videoBitsPerSecond:5e6}),ch=[];r.ondataavailable=e=>e.data.size&&ch.push(e.data);const end=new Promise(z=>r.onstop=z);vframe(mvx,0);r.start();const t0=performance.now();
   await new Promise(z=>{(function f(){const t=(performance.now()-t0)/1000;vframe(mvx,Math.min(t,D_-.01));st.textContent=`영상을 만드는 중이에요. ${Math.max(0,Math.ceil(D_-t))}초 남았어요. 화면을 켜 두세요.`;t<D_?requestAnimationFrame(f):z()})()});r.stop();await end;
-  const mp=ty.startsWith('video/mp4'),bl=new Blob(ch,{type:mp?'video/mp4':'video/webm'});{const fn=mp?'moving-card.mp4':'moving-card.webm',f=new File([bl],fn,{type:bl.type});if(WEB&&navigator.canShare?.({files:[f]})){const g=$('ms');vf=f;g.textContent='만든 영상 카톡으로 보내기'}else await put(fn,bl)}st.textContent=vf?'영상이 준비됐어요. 버튼을 한 번 더 눌러 카톡으로 보내세요.':mp?'영상을 저장했어요. 카톡 대화창에 사진처럼 보내 보세요.':'영상을 저장했어요. 이 휴대폰은 webm으로만 만들어져서 카톡에서 안 열릴 수 있어요.'}catch{st.textContent='영상을 저장하지 못했어요. 다시 눌러 저장을 허용해 주세요.'}
- rec=false;$('ms').disabled=false;vloop()};
-function send(){vf=null;$('ms').innerHTML=msl;kshow();document.fonts.load('800 60px Pretendard','가').catch(()=>{});setTimeout(vloop,60);$('msg').value=text();$('cpn').textContent='글만 따로 보낼 때 쓰세요.';smsBody();open('snd')}
+  const mp=ty.startsWith('video/mp4'),bl=new Blob(ch,{type:mp?'video/mp4':'video/webm'});vf=new File([bl],mp?'moving-card.mp4':'moving-card.webm',{type:bl.type});ok=true;}catch{st.textContent='동영상을 만들지 못했어요. 다시 눌러 주세요.'}
+ rec=false;$('ms').disabled=$('mz').disabled=false;vloop();return ok}
+$('kd').onclick=()=>savei($('kn'));
+if(BAKED){document.querySelector('.of').style.maxWidth='calc(100% - 130px)';$('kt').textContent='명함 링크 공유하기';$('kn').textContent='받는 분이 누르면 움직이는 명함이 바로 열려요.'}
+function send(){vf=null;$('mz').textContent='동영상 공유하기';kshow();document.fonts.load('800 60px Pretendard','가').catch(()=>{});setTimeout(vloop,60);$('msg').value=text();$('cpn').textContent='글만 따로 보낼 때 쓰세요.';smsBody();open('snd')}
 async function savei(st,strict){if(strict&&law()){st.textContent='명함 편집에서 남은 점검부터 채워 주세요.';return}try{const b=await kpng();await put('card.png',b);st.textContent='card.png를 저장했어요.'}catch{st.textContent='이미지를 저장하지 못했어요. 위 이미지를 길게 눌러 저장해 보세요.'}}
 $('ki').onclick=sendCard;
-$('d3').onclick=async()=>{if(BAKED&&navigator.share){try{await navigator.share({title:of()+' '+S.name,url:location.href})}catch{}}else send()};$('msg').oninput=smsBody;
+$('d3').onclick=send;$('msg').oninput=smsBody;
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpn').textContent='복사했어요. 카톡 대화창에 붙여넣으세요.'}catch{$('msg').select();$('cpn').textContent='자동 복사가 막혀 있어요. 선택된 글을 길게 눌러 복사하세요.'}};
 let CP='',dn=null,db=null,as=null,rows={},busy=false,ready=false;window.claude?.use?.('downloads').then(x=>dn=x).catch(()=>{});
 if(BAKED){$('edit').hidden=$('pw').hidden=true}else{
@@ -236,9 +241,43 @@ let tz=0;const note=(m,btn,ms)=>{$('as').textContent=m;$('tt').textContent=m;$('
 $('tb').onclick=()=>{$('to').hidden=true;edit()};
 const load=f=>new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src=URL.createObjectURL(f)});
 const tel=v=>{const d=v.replace(/\D/g,'');return d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'):/^02/.test(d)?d.replace(/^(02)(\d{3,4})(\d{4})$/,'$1-$2-$3'):d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'):v};
-async function readCard(fs){const st=$('as');if(!sm){note('클로드에 연결하는 중이에요. 잠시 뒤 다시 올려 주세요.',0,6000);return}
- $('fcl').classList.add('wait');$('un').hidden=true;note('명함을 읽고 있어요. 1분쯤 걸릴 수 있어요.');
- try{const r=await sm.json(ASK,{images:fs});if(!r||typeof r!=='object'||Array.isArray(r))throw{code:'invalid_json'};
+/* 클로드 없이 휴대폰 안에서 글자와 얼굴 찾기 */
+const CDN='https://cdn.jsdelivr.net/npm/',lib=u=>new Promise((r,j)=>{const x=document.createElement('script');x.src=CDN+u;x.onload=r;x.onerror=()=>j({code:'web'});document.head.append(x)});
+const SUR='김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용예경봉사부';
+const NOTN=/부동산|아파트|대표|매매|전세|월세|상담|토지|상가|빌딩|전문|투자|재개발|재건축|분양|문의|전화|팩스|주소|사무|공인|중개|소장|이사|실장|부장|과장|팀장/;
+function parseCard(txt){const o={},L_=txt.split('\n').map(x=>x.replace(/[|｜]/g,' ').replace(/\s+/g,' ').trim()).filter(x=>x.length>1),all=L_.join('\n');
+ const reg=all.match(/(?<!\d)(\d{5})\s*[-–—~.]\s*(\d{4})\s*[-–—~.]\s*(\d{5})(?!\d)/);if(reg)o.reg=reg.slice(1).join('-');
+ const rest=all.replace(/\d{5}\s*[-–—~.]\s*\d{4}\s*[-–—~.]\s*\d{5}/g,' ').replace(/(?<!\d)\d{3}\s*-\s*\d{2}\s*-\s*\d{5}(?!\d)/g,' ');
+ for(const ln of rest.split('\n')){let land=0;for(const m of ln.matchAll(/(?<!\d)(0\d{1,2})[\s).\-–·]*(\d{3,4})[\s.\-–·]*(\d{4})(?!\d)/g)){const v=m.slice(1).join('-'),pre=ln.slice(Math.max(0,m.index-7),m.index);if(/^01\d/.test(m[1])){o.mobile||=v;continue}
+   if(/F|팩|f/.test(pre)||(land&&!/T|전화|t/.test(pre)))o.fax||=v;else o.tel||=v;land++}}
+ const ml=all.replace(/\s*@\s*/g,'@').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(ml)o.mail=ml[0];
+ const SI=/(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주)/,bad=/@|\d{3,4}[\s.-]+\d{4}|등록|전화|팩스|www|http/i;
+ let ai=L_.findIndex(x=>SI.test(x)&&/(구|시|군|로|길|동)/.test(x)&&/\d/.test(x)&&!/@/.test(x)&&!/부동산|사무소/.test(x.replace(/상가.*/,'')));if(ai<0)ai=L_.findIndex(x=>/[가-힣]+(로|길)\s*\d+/.test(x)&&!bad.test(x));
+ if(ai>=0){let a=L_[ai];const m=a.match(SI);if(m)a=a.slice(m.index);else{let pre='';for(let q=ai-1;q>=Math.max(0,ai-4);q--){const h=L_[q].replace(/[^가-힣]/g,'');if(h.length>4)break;const z=h.match(SI);if(z&&z[0]===h){a=h+' '+pre+a;break}pre=h.length===1?h+pre:pre}a=a.replace(/^[가-힣]\s+(?=[가-힣]+(시|군|구))/,'')}a=a.replace(/^.*?주소\s*[:.]?\s*/,'').replace(/\s*(T|TEL|전화|H\.?P|M)[.:\s]*0\d.*$/i,'');const nx=L_[ai+1];if(nx&&!bad.test(nx)&&/[가-힣]/.test(nx)&&/호|층|상가|빌딩|타워|단지|아파트|\d동/.test(nx)&&!/공인중개|부동산/.test(nx))a+=' '+nx;o.addr=a.replace(/([가-힣]로)\s*(\d{2,3})\d\s+(\d+)(?=\s|,|\(|$)/,'$1 $2길 $3').trim();
+  const d=o.addr.match(/(?:^|[\s(])([가-힣]{1,4}\d?동)(?=[\s),\d]|$)/);if(d)o.dong=d[1];const ap=o.addr.match(/([가-힣A-Za-z0-9]{4,})\s*(?:아파트)?\s*(?:단지\s*내\s*)?상가/);if(ap&&!/(로|길)$/.test(ap[1]))o.apt=ap[1]}
+ const used=new Set(ai>=0?[ai,o.addr.includes(L_[ai+1]||'\0')?ai+1:ai]:[]),free=L_.map((x,i)=>[x,i]).filter(x=>!used.has(x[1])&&!/@/.test(x[0]));
+ const tidy=x=>x.split(' ').reduce((a,w)=>a.length||(/[가-힣]/.test(w)&&!(w.length<4&&/[^가-힣]/.test(w)))?[...a,w]:a,[]).join(' ').replace(/[^가-힣A-Za-z0-9&()\s]+$/,'').trim();
+ const joined=x=>x.replace(/\s/g,'');let of_=free.find(x=>/사무소|부동산중개/.test(joined(x[0]))&&joined(x[0]).replace(/[^가-힣]/g,'').replace(/공?인?중?개사|사무소/g,'').length>1)||free.find(x=>/부동산/.test(joined(x[0]))&&joined(x[0]).length<22)||free.find(x=>/공인중개사/.test(x[0])&&joined(x[0]).replace(/대표|소속|개업|공인중개사|[^가-힣]/g,'').length>1&&!new RegExp('^['+SUR+'][가-힣]{1,3}$').test(joined(x[0]).replace(/대표|소속|개업|공인중개사|[^가-힣]/g,'')));
+ if(of_){let v=tidy(of_[0]);if(!/사무소/.test(v)){const n=free.find(x=>Math.abs(x[1]-of_[1])===1&&/^공인중개사사무소$/.test(joined(x[0]).replace(/[^가-힣]/g,'')));if(n)v+='공인중개사사무소'}o.full=v.replace(/공인중개사\s+사무소/,'공인중개사사무소').replace(/\s*(대표|등록).*$/,'').trim();for(const w of(o.addr||'').match(/[가-힣]+동/g)||[])for(let n=2;n<=w.length;n++){const t=w.slice(-n);o.full=o.full.replace(t.slice(0,-1)+'통',t)}const ad=o.addr||'';for(const t of ad.match(/[가-힣]동(?=[가-힣])/g)||[])o.full=o.full.replace(t[0]+'통',t)}
+ const nmOk=v=>v.length>=2&&v.length<=4&&SUR.includes(v[0])&&!NOTN.test(v)&&!/^[고공궁][이인]?[주조중]|^고이|^공이|중개|개사/.test(v);
+ for(const[x,i]of free){if(of_&&i===of_[1])continue;const h=x.replace(/[^가-힣\s]/g,' ').trim(),one=joined(h);if(nmOk(one)&&one.length<=4&&!/\d/.test(x)&&!/[가-힣]\s*[^가-힣\s]+\s*[가-힣]/.test(x)){o.name=one;break}}
+ if(!o.name)for(const[x]of free){const h=x.replace(/[^가-힣\s]/g,' ').replace(/\s+/g,' ').trim(),m=h.match(/(?:대표|소장|공인중개사|중개사|이사|실장)\s((?:[가-힣]\s?){2,4})$/)||h.match(/^((?:[가-힣]\s?){2,4}?)\s(?:대표|소장|공인중개사|이사|실장)/);if(m&&nmOk(joined(m[1]))){o.name=joined(m[1]);break}}
+ const rl=free.map(x=>o.name?joined(x[0]).replace(o.name,''):joined(x[0])).find(x=>/^[^가-힣]*(대표|소속|개업)?[^가-힣]*(공인중개사|소장|대표)[^가-힣]*$/.test(x));if(rl)o.role=(/대표/.test(rl)?'대표 ':/소속/.test(rl)?'소속 ':'')+(/공인중개사/.test(rl)?'공인중개사':/소장/.test(rl)?'소장':'공인중개사');
+ const url=(k,r)=>{const m=all.replace(/\s*([./])\s*/g,'$1').match(r);if(m)o[k]=m[0]};url('blog',/blog\.naver\.com\/[\w-]+/i);url('youtube',/youtube\.com\/[@\w/-]+/i);url('insta',/instagram\.com\/[\w.]+/i);url('kakao',/open\.kakao\.com\/o\/\w+/i);return o}
+async function ocrCard(fs){if(!window.Tesseract)await lib('tesseract.js@5.1.1/dist/tesseract.min.js');
+ const ims=[];for(const f of fs)ims.push(await load(f));const w=await Tesseract.createWorker(['kor','eng'],1);let r={};const has=x=>['name','full','mobile','tel','reg','addr'].filter(k=>x[k]).length;
+ try{const PS=[[1500,'11'],[2100,'11'],[1800,'3'],[2400,'11'],[1700,'11',1]],got=[];for(let n=0;n<PS.length;n++){note(`명함을 읽고 있어요. ${n+1}/${PS.length}번째 확인 중이에요.`);let t='';if(PS[n][2])await w.reinitialize('kor');await w.setParameters({tessedit_pageseg_mode:PS[n][1],preserve_interword_spaces:'1'});
+   for(const m of ims){const z=PS[n][0]/Math.max(m.naturalWidth,m.naturalHeight),c=document.createElement('canvas');c.width=m.naturalWidth*z;c.height=m.naturalHeight*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.filter='grayscale(1)';x.drawImage(m,0,0,c.width,c.height);t+=(await w.recognize(c,{rotateAuto:PS[n][1]==='3'})).data.text+'\n'}{const q=parseCard(t);got.push(PS[n][2]?{name:q.name,full:q.full}:q)}}
+  /* 여러 번 읽은 값 가운데 가장 자주 나온 것 */
+  for(const k of new Set(got.flatMap(x=>Object.keys(x)))){const v=got.map(x=>x[k]).filter(Boolean),n={};v.forEach(x=>n[x]=(n[x]||0)+1);const sc=x=>n[x]*10+(k==='name'?(x.length===3?12:0):0)+(k==='addr'?(/^(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충|전|경|제주)/.test(x)?15:0)+Math.min(9,x.length/8):0);r[k]=[...new Set(v)].sort((a,b)=>sc(b)-sc(a))[0]}
+  if(r.full){const T='공인중개사사무소',core=x=>x.replace(T,'').trim(),all=got.map(x=>x.full).filter(Boolean),tail=all.some(x=>x.includes(T));let c=core(r.full);for(const x of all)if(core(x).endsWith(c)&&core(x).length<=c.length+3&&core(x).length>c.length)c=core(x);r.full=tail&&!/사무소$/.test(c)?(/\s/.test(r.full)&&r.full.includes(' '+T)?c+' '+T:c+T):c}
+ }finally{w.terminate()}
+ try{if(!window.faceapi)await lib('@vladmandic/face-api@1.7.15/dist/face-api.js');const N=faceapi.nets.tinyFaceDetector;if(!N.isLoaded)await N.loadFromUri(CDN+'@vladmandic/face-api@1.7.15/model');
+  for(let i=0;i<ims.length&&!r.photo;i++){const m=ims[i],d=await faceapi.detectSingleFace(m,new faceapi.TinyFaceDetectorOptions({inputSize:608,scoreThreshold:.45}));if(d){const W=m.naturalWidth,H=m.naturalHeight,b=d.box,wd=b.width*1.6,hg=wd*1.25,x=Math.max(0,b.x+b.width/2-wd/2),y=Math.max(0,b.y-b.height*.5);r.photo={image:i,box:[x/W,y/H,Math.min(wd,W-x)/W,Math.min(hg,H-y)/H]}}}}catch{}
+ return r}
+async function readCard(fs){const st=$('as');if(!WEB&&!sm){note('클로드에 연결하는 중이에요. 잠시 뒤 다시 올려 주세요.',0,6000);return}
+ $('fcl').classList.add('wait');$('un').hidden=true;note(WEB?'명함을 읽고 있어요. 처음에는 읽기 도구를 받느라 1분쯤 걸려요.':'명함을 읽고 있어요. 1분쯤 걸릴 수 있어요.');
+ try{const r=WEB?await ocrCard(fs):await sm.json(ASK,{images:fs});if(!r||typeof r!=='object'||Array.isArray(r))throw{code:'invalid_json'};
   const got={};for(const k of['name','full','role','mobile','tel','fax','mail','addr','dong','apt','reg','blog','youtube','insta','tiktok','kakao','threads']){let v=typeof r[k]==='string'?r[k].replace(/\s+/g,' ').trim().slice(0,140):'';if(/^(mobile|tel|fax)$/.test(k)&&v)v=tel(v);if(k==='role')v=v.replace(/\s*[/|]\s*/g,' ');if(k==='name')v=v.replace(/\s/g,'');if(v)got[k]=v}
   if(!got.name&&!got.full&&!got.mobile&&!got.tel){note('명함 글자를 찾지 못했어요. 밝은 곳에서 명함만 크게 찍어 다시 올려 주세요.',0,9000);return}
   if(!got.dong&&got.apt){const h=REG.flatMap(q=>[...q.x,...q.d]).find(x=>sq(x[0]).includes(sq(got.apt)));if(h)got.dong=h[1]}
@@ -247,7 +286,7 @@ async function readCard(fs){const st=$('as');if(!sm){note('클로드에 연결�
   if(Array.isArray(b)&&b.length===4&&b.every(v=>typeof v==='number'&&v>=0&&v<=1)&&m0){const m=await load(m0),w=Math.min(b[2],1-b[0])*m.naturalWidth,h=Math.min(b[3],1-b[1])*m.naturalHeight;if(w>90&&h>90){const c=document.createElement('canvas'),z=Math.min(1,900/h);c.width=w*z;c.height=h*z;c.getContext('2d').drawImage(m,b[0]*m.naturalWidth,b[1]*m.naturalHeight,w,h,0,0,c.width,c.height);n.photo=c.toDataURL('image/jpeg',.9);n.photoId='';pic=h<700?' 사진은 명함에서 잘라 와서 흐릴 수 있어요. 원본이 있으면 바꿔 주세요.':' 사진도 넣었어요.'}}
   swap(n);const need=[['name','성명'],['full','사무소 명칭'],['reg','등록번호'],['addr','소재지'],['tel','사무실 전화']].filter(x=>!S[x[0]].trim()).map(x=>x[1]);
   st.textContent=`${Object.keys(got).length}칸을 채웠어요. 등록증과 맞는지 꼭 확인해 주세요.${need.length?' 명함에 없던 칸: '+need.join(', ')+'.':''}${pic}`;$('un').hidden=false;$('ed').close();go(0);stop(false);note(st.textContent,1,14000)
- }catch(e){const m=({not_granted:'클로드 사용을 허용해야 자동으로 읽을 수 있어요.',images_unavailable:'지금 화면에서는 이미지를 읽을 수 없어요. 직접 적어 주세요.',rate_limited:'지금은 사용량이 많아요. 잠시 뒤 다시 올려 주세요.',image_rejected:'이 사진은 읽을 수 없어요. JPG나 PNG 사진으로 올려 주세요.'})[e?.code]||'명함을 읽지 못했어요. 다시 올려 주세요.';note(m,0,9000)}
+ }catch(e){const m=({not_granted:'클로드 사용을 허용해야 자동으로 읽을 수 있어요.',images_unavailable:'지금 화면에서는 이미지를 읽을 수 없어요. 직접 적어 주세요.',rate_limited:'지금은 사용량이 많아요. 잠시 뒤 다시 올려 주세요.',image_rejected:'이 사진은 읽을 수 없어요. JPG나 PNG 사진으로 올려 주세요.'})[e?.code]||(WEB?'명함을 읽지 못했어요. 인터넷 연결을 확인하고 다시 올려 주세요.':'명함을 읽지 못했어요. 다시 올려 주세요.');note(m,0,9000)}
  finally{$('fcl').classList.remove('wait');$('fc').value=''}}
 $('fc').onchange=e=>{const f=[...e.target.files].slice(0,2);if(f.length)readCard(f)};
 $('un').onclick=()=>{const made=S.cid&&prev&&S.cid!==prev.cid?S.cid:'';if(prev)swap(prev,!prev.dt);if(made&&db)db.doc(CP+'/'+made).delete().catch(()=>{});prev=null;$('un').hidden=true;$('as').textContent='자동 작성 전으로 되돌렸어요.'};
@@ -282,7 +321,7 @@ for(const k of['k1','k2'])$(k).onchange=e=>{S[k]=e.target.checked;save();law()};
 function form(){$('k1').checked=S.k1;$('k2').checked=S.k2;$('fs').innerHTML=F.map(([k,n])=>`<label for="f-${k}">${n}${k==='say'?`<textarea id="f-${k}" rows="3">${esc(S[k])}</textarea>`:`<input id="f-${k}" value="${esc(S[k])}" placeholder="${H[k]||''}">`}</label>`).join('');sw()}
 $('fs').oninput=e=>{const k=e.target.id.slice(2);S[k]=e.target.value;save();draw();if(/addr|dong|apt/.test(k))region()};
 const edit=k=>{form();open('ed');if(k)$('f-'+k).focus()};
-$('edit').onclick=()=>edit();$('pw').onclick=()=>WEB?edit():$('fc').click();if(WEB)$('pw').innerHTML='내 명함<br>만들기';for(const b of[$('d1'),$('d2'),$('act')])b.addEventListener('click',e=>{const h=e.target.closest('a')?.getAttribute('href')||'';if((/^(tel|sms):$/.test(h)&&!num(S.mobile))||(/map\.naver/.test(h)&&!S.addr.trim())){e.preventDefault();edit(/map/.test(h)?'addr':'mobile')}});$('sns').onclick=e=>{const b=e.target.closest('[data-k]');if(b)edit(b.dataset.k)};
+$('edit').onclick=()=>edit();$('pw').onclick=()=>$('fc').click();for(const b of[$('d1'),$('d2'),$('act')])b.addEventListener('click',e=>{const h=e.target.closest('a')?.getAttribute('href')||'';if((/^(tel|sms):$/.test(h)&&!num(S.mobile))||(/map\.naver/.test(h)&&!S.addr.trim())){e.preventDefault();edit(/map/.test(h)?'addr':'mobile')}});$('sns').onclick=e=>{const b=e.target.closest('[data-k]');if(b)edit(b.dataset.k)};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 $('fph').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image;im.onload=()=>{const r=Math.min(1,900/im.height),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.85);S.photoId='';$('vd').hidden=$('ai').hidden=true;$('vd').pause();pic();save()};im.src=URL.createObjectURL(f)};
@@ -311,7 +350,7 @@ function region(){
  const has=S.addr.trim();rg=has?REG.find(r=>r.m.every(k=>k==='중구'?/서울\S*\s+중구/.test(S.addr):S.addr.includes(k))):null;dg=has?dongOf():'';const ap=sq(S.apt);
  $('rg').textContent=has?(rg?rg.n+(dg?' '+dg:''):'지역 준비 중'):'주소를 넣어 주세요';
  const none=has?'이 지역 실거래는<br>아직 준비 중이에요':'사무소 주소를 넣으면<br>동네 실거래가 나와요';
- if(!rg){$('tz').innerHTML=has||BAKED?'<strong>전화, 문자, 길찾기</strong><span>아래 버튼으로 바로 연락하세요</span>':'<strong>문멘토프라퍼티 부를 이루는 명함</strong><b style="font-size:32px">사용방법 보기</b><span>'+(WEB?'등록증과 얼굴 사진만 있으면 돼요':'명함 사진 한 장이면 자동으로 만들어요')+'</span>';for(const k of['h4','h3','h2'])$(k).innerHTML=none;for(const k of['n4','src4','top1','near','now','dong','dl','vol','apt','nw'])$(k).innerHTML='';$('now').hidden=true;T=[];L=[];line();return}
+ if(!rg){$('tz').innerHTML=has||BAKED?'<strong>전화, 문자, 길찾기</strong><span>아래 버튼으로 바로 연락하세요</span>':'<strong>문멘토프라퍼티 부를 이루는 명함</strong><b style="font-size:32px">사용방법 보기</b><span>'+'명함 사진 한 장이면 자동으로 만들어요'+'</span>';for(const k of['h4','h3','h2'])$(k).innerHTML=none;for(const k of['n4','src4','top1','near','now','dong','dl','vol','apt','nw'])$(k).innerHTML='';$('now').hidden=true;T=[];L=[];line();return}
  $('now').hidden=false;
  const rk=x=>ap&&sq(x[0]).includes(ap)?0:x[1]===dg?1:2,by=(a,b)=>rk(a)-rk(b);
  L=[...rg.d].sort(by);const seen={},C=[...rg.x,...rg.d].filter(x=>!seen[x[0]]&&(seen[x[0]]=1)).sort(by),f=C[0],near=C.filter(x=>x[1]===dg).length;
