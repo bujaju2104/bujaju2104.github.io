@@ -78,7 +78,7 @@ h1,h2,p,ol,ul{margin:0;padding:0;list-style:none}a{color:inherit}button,input,te
 .bar.w2{grid-template-columns:132px 1fr 48px;font-size:15px}.bar{display:grid;grid-template-columns:58px 1fr 54px;gap:10px;align-items:center;height:40px}.bar u{display:block;height:24px;border-radius:4px;background:#ffffff40;transform-origin:0 0}.bar span:last-child{text-align:right;font-weight:700}.bar.me{font-weight:800}.bar.me u{background:color-mix(in srgb,var(--p),#fff 14%)}
 .on .bar u{animation:gx .9s calc(.35s + var(--i)*90ms) cubic-bezier(.2,.85,.2,1) both}
 </style>
-<section class="sc blk" id="s2" aria-label="거래량"><h2 class="a" id="h2"></h2><div id="vol"></div><p style="font-size:20px;font-weight:800;margin:24px 0 2px">거래 많은 단지</p><p class="cap" style="margin-bottom:8px">최근 3개월 매매, 전세, 월세 합계 (9.23~12.23)</p><div id="apt"></div><p class="src">국토교통부 실거래, 집품 집계. 신고 기한이 남아 건수가 늘 수 있어요.</p></section>
+<section class="sc blk" id="s2" aria-label="거래량"><h2 class="a" id="h2"></h2><div id="vol"></div><p style="font-size:25px;line-height:1.25;font-weight:800;margin:26px 0 6px" id="h2b">거래 많은 단지</p><p class="cap" style="margin-bottom:8px">최근 3개월 매매, 전세, 월세 합계 (9.23~12.23)</p><div id="apt"></div><p class="src">국토교통부 실거래, 집품 집계. 신고 기한이 남아 건수가 늘 수 있어요.</p></section>
 <style>#nw a{display:block;text-decoration:none;background:var(--p2);color:#151314;--sub:#443d3e;border-radius:20px;padding:18px;margin-top:12px}#nw strong{display:block;font-size:20px;line-height:1.35;margin-bottom:4px}#nw small{color:var(--sub);font-size:14px}</style>
 <section class="sc" id="s5" aria-label="뉴스"><h2 class="a">손님이 물어볼<br>동네 뉴스</h2><div id="nw" style="margin-top:20px"></div></section>
 </div>
@@ -369,7 +369,7 @@ function region(){
  $('near').innerHTML=C.slice(1,T.length?5:7).map((x,i)=>`<li class="a" style="--i:${i+3}"><span><strong>${x[0]}</strong><small>${x[1]}, ${x[3]}, ${x[4]} 계약</small></span><span class="n">${x[2]}</span></li>`).join('');
  $('src4').textContent=`국토교통부 실거래, ${T.length?'apt2.me와 ':''}집품 표시 (12월 23일 확인). 거래 사례이고 매물 광고가 아니에요.`;
  $('h3').innerHTML=`${rg.n}<br>최근 실거래`;g='전체';ni=0;deals();nowd();
- $('h2').innerHTML=rg.own?`${rg.n} 거래,<br>서울보다 덜 줄었어요`:`${rg.n}에서<br>요즘 많이 거래된 곳`;
+ $('h2').innerHTML=`${rg.seoul?'서울':rg.n}에서<br>요즘 많이 거래된 곳`;$('h2b').innerHTML=rg.seoul?`${rg.n}에서<br>요즘 많이 거래된 곳`:'거래 많은 단지';
  const bar=(n,v,m,i,c)=>`<div style="--i:${i}" class="bar ${c}"><span>${n}</span><u style="width:${v/m*100}%"></u><span>${v}건</span></div>`,gu=rg.own?[...SG,rg.own]:SG;
  $('vol').innerHTML=(rg.own?`<div class="big"><p class="me a" style="--i:1"><b>${rg.own[2]}</b>${rg.n} ${rg.own[1]}건</p><p class="a" style="--i:2"><b>−34.3%</b>서울 2,610건</p></div>`:'')+(rg.seoul?`<p class="cap" style="margin:14px 0 8px">2026년 11월 아파트 매매${rg.own?', 전월 대비':''}. 서울 상위 5개 구${rg.own?'와 '+rg.n:''} (Wall Report 집계)</p>`+gu.map((x,i)=>bar(x[0],x[1],319,i,x===rg.own?'me':'')).join(''):'');
  $('apt').innerHTML=rg.a.map((x,i)=>bar(x[0],x[1],rg.a[0][1],i,'w2'+(i?'':' me'))).join('');
