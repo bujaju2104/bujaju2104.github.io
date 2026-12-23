@@ -139,7 +139,7 @@ function paint(){const q=pal(),r=document.documentElement.style;for(const k of['
 let si=0,lines=[];
 function tick(){if(!lines.length){$('say').textContent='';return}$('say').innerHTML=`<b><span>${esc(lines[si%lines.length])}</span></b>`;si++}
 const of=()=>S.full.trim()||'사무소 명칭';
-const pic=()=>{const v=!$('vd').hidden;$('ph').hidden=v||!S.photo;if(S.photo)$('ph').src=S.photo;$('pw').hidden=v||!!S.photo};
+const pic=()=>{const v=!$('vd').hidden;$('ph').hidden=v||!S.photo;if(S.photo)$('ph').src=S.photo;$('pw').hidden=v||!!S.photo;$('pw').innerHTML=S.name.trim()?(BAKED?`<span style="font-size:90px">${esc(S.name.trim()[0])}</span>`:'얼굴 사진<br>넣기'):'명함 사진 올리면<br>자동으로 만들어요'};
 function draw(){
  paint();
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t==='nm2'?of():S[e.dataset.t]||'직함');
@@ -148,30 +148,30 @@ function draw(){
  $('act').innerHTML=`<a href="${a}">전화</a><a href="${m}">문자</a><button id="vc">연락처 저장</button><a href="https://map.naver.com/p/search/${encodeURIComponent(S.addr.replace(/\s*(,|\(| 상가).*/,'')/*MAPQ*/)}" target="_blank" rel="noopener">길찾기</a>`;
  $('vc').onclick=vcard;
  $('sns').innerHTML=[['blog','블로그'],['youtube','유튜브'],['insta','인스타그램'],['tiktok','틱톡'],['kakao','카톡 상담'],['threads','스레드']].map(([k,n])=>{const u=web(S[k]);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>열기</small></a>`:BAKED?'':`<button data-k="${k}">${n}<small>주소 넣기</small></button>`}).join('');
- $('biz').innerHTML=`<b>${esc(of())}</b>`+[(S.role+' '+S.name).trim()||'성명','등록번호 '+S.reg,'소재지 '+S.addr,'휴대폰 '+S.mobile,'전화 '+S.tel+(S.fax?' / 팩스 '+S.fax:''),S.mail].map(x=>`<div>${esc(x)}</div>`).join('');
+ $('biz').innerHTML=`<b>${esc(of())}</b>`+[(S.role+' '+S.name).trim()||'성명','등록번호 '+S.reg,'소재지 '+S.addr,S.mobile||!S.name?'휴대폰 '+S.mobile:'',S.tel||!S.name?'전화 '+S.tel+(S.fax?' / 팩스 '+S.fax:''):'',S.mail].filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
  lines=S.say.split('\n').map(x=>x.trim()).filter(Boolean);law();
 }
 let left=1;
 function law(){
  const bad=(S.say+' '+S.role).match(/최고|최저가|최대|1위|100%|무조건|보장|확정 ?수익|유일/g);
- const c=[[/공인중개사사무소|부동산중개/.test(of().replace(/\s/g,'')),'사무소 명칭에 "공인중개사사무소" 또는 "부동산중개"가 들어가요'],[/^\d{5}-\d{4}-\d{5}$/.test(S.reg.trim()),'중개사무소 등록번호'],[!!S.addr.trim(),'사무소 소재지'],[!!S.name.trim(),'개업공인중개사 성명'],[num(S.tel).length>8&&S.k1,'구청에 신고한 전화번호'],[!/보조원|실장|이사/.test(S.role),'중개보조원 표시 없음'],[!bad,'과장 표현 없음'+(bad?`: ${bad.join(', ')} 빼기`:'')],[S.k2,'사진과 영상 사용 동의']];
+ const c=[[/공인중개사사무소|부동산중개/.test(of().replace(/\s/g,'')),'사무소 명칭에 "공인중개사사무소" 또는 "부동산중개"가 들어가요'],[/^\d{5}-\d{4}-\d{5}$/.test(S.reg.trim()),'중개사무소 등록번호'],[!!S.addr.trim(),'사무소 소재지'],[!!S.name.trim(),'개업공인중개사 성명'],[(num(S.tel)||num(S.mobile)).length>8&&S.k1,'구청에 신고한 전화번호'],[!/보조원|실장|이사/.test(S.role),'중개보조원 표시 없음'],[!bad,'과장 표현 없음'+(bad?`: ${bad.join(', ')} 빼기`:'')],[S.k2,'사진과 영상 사용 동의']];
  const no=c.filter(x=>!x[0]),li=a=>a.map(x=>`<li class="${x[0]?'ok':''}">${esc(x[1])}</li>`).join('');
  $('lw2').innerHTML=`<b>공인중개사법 표시 점검, 남은 것 ${no.length}개</b><ul>${li(c)}</ul>`;
  $('lw1').hidden=!no.length;$('lw1').innerHTML=`<b>지금은 테스트용이에요. 아래를 채우면 '테스트' 표시가 사라져요</b><ul>${li(no)}</ul>`;
  left=no.length;return left}
 const own=u=>/bujaju2104\.github\.io\/agent-card\/?(index\.html)?([?#].*)?$/i.test(u)?'':u;
 const cardUrl=()=>BAKED?location.href.split('#')[0]:own(web(S.link));
-const text=()=>(left?'[테스트용 명함]\n':'')+[`${of()} ${S.name}입니다.`,'',`${S.role}`,`휴대폰 ${S.mobile}`,`전화 ${S.tel}`,S.addr,`등록번호 ${S.reg}`,cardUrl()&&`\n명함과 동네 실거래 보기\n${cardUrl()}`].filter(x=>x!==''||1).filter(x=>x!==false).join('\n').trim();
+const text=()=>(left?'[테스트용 명함]\n':'')+[`${of()} ${S.name}입니다.`,'',`${S.role}`,S.mobile?`휴대폰 ${S.mobile}`:false,S.tel?`전화 ${S.tel}`:false,S.addr,`등록번호 ${S.reg}`,cardUrl()&&`\n명함과 동네 실거래 보기\n${cardUrl()}`].filter(x=>x!==''||1).filter(x=>x!==false).join('\n').trim();
 const smsBody=()=>$('sm').href='sms:?body='+encodeURIComponent($('msg').value);
 async function kimg(){const q=pal(),W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),nm=S.name.trim()||'이름',F=(w,z)=>`${w} ${z}px Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif`;
  try{await Promise.all([800,700,500].map(w=>document.fonts.load(F(w,60),nm+of()+S.addr+'아파트 실거래 보기등록번호전화')))}catch{}
  x.fillStyle=q.p;x.fillRect(0,0,W,H);x.fillStyle=q.p2;x.fillRect(0,H-150,W,150);
  const im=$('ph');if(S.photo){try{await im.decode()}catch{}}
  const pw=430,px=W-pw;const fw=300,fh=375,fx=W-fw-60,fy=80;x.save();x.beginPath();x.roundRect(fx,fy,fw,fh,36);x.clip();
- if(S.photo&&im.naturalWidth){const r=Math.max(fw/im.naturalWidth,fh/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,fx+(fw-w)/2,fy+(fh-h)*.2,w,h)}else{x.fillStyle=q.dp;x.fillRect(fx,fy,fw,fh)}x.restore();
+ if(S.photo&&im.naturalWidth){const r=Math.max(fw/im.naturalWidth,fh/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,fx+(fw-w)/2,fy+(fh-h)*.2,w,h)}else{x.fillStyle=q.dp;x.fillRect(fx,fy,fw,fh);x.fillStyle=q.p2;x.font=F(800,190);x.textAlign='center';x.fillText(nm[0],fx+fw/2,fy+fh/2+68);x.textAlign='left'}x.restore();
  const t=(s,y,w,z,col,mx=px-110)=>{x.fillStyle=col;do{x.font=F(w,z)}while(x.measureText(s).width>mx&&(z-=2)>20);x.fillText(s,60,y)};x.textBaseline='alphabetic';
  t(of(),96,700,38,q.on);t(nm,270,800,150,q.on);t(S.role||'공인중개사',334,600,36,q.on);t(S.mobile||S.tel,424,800,56,q.on);
- t(rg?`${dg||rg.n} 아파트 실거래 보기`:'전화, 문자, 길찾기 한 번에',H-88,800,42,'#151314');t(`등록번호 ${S.reg}  전화 ${S.tel}`,H-50,500,23,'#151314');t(S.addr,H-20,500,23,'#151314');if(left)mark(x,W,70);return c}
+ t(rg?`${dg||rg.n} 아파트 실거래 보기`:'전화, 문자, 길찾기 한 번에',H-88,800,42,'#151314');t(`등록번호 ${S.reg}  전화 ${S.tel||S.mobile}`,H-50,500,23,'#151314');t(S.addr,H-20,500,23,'#151314');if(left)mark(x,W,70);return c}
 const mark=(x,W,h)=>{x.save();x.globalAlpha=1;x.fillStyle='#151314';x.fillRect(W-250,0,250,h);x.fillStyle='#fff';x.font='800 '+h*.5+'px Pretendard,"Noto Sans KR",sans-serif';x.textAlign='center';x.fillText('테스트용',W-125,h*.68);x.restore()};
 const dl=(name,b)=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=name;document.body.append(l);l.click();l.remove()};
 const put=async(name,b)=>{if(WEB){dl(name,b);return}if(!dn)throw 0;await dn.save({filename:name,data:b})};
@@ -187,7 +187,7 @@ const E=v=>{v=Math.max(0,Math.min(1,v));return 1-(1-v)**4};
 const vlen=()=>rg?15:8;
 function vframe(x,t){const W=720,H=1280,q=pal(),INK='#151314',W8='#ffffff',FF='Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
  const T_=(s,X,y,w,z,col,a=1,mx=W-96,al='left')=>{if(a<=0||!s)return;x.save();x.globalAlpha=a;x.fillStyle=col;x.textAlign=al;do{x.font=`${w} ${z}px ${FF}`}while(x.measureText(s).width>mx&&(z-=2)>16);x.fillText(s,X,y);x.restore()};
- const im=$('ph'),has=S.photo&&im.naturalWidth,ph=(X,Y,w,h,r,zoom)=>{x.save();x.beginPath();x.roundRect(X,Y,w,h,r);x.clip();if(has){const k=Math.max(w/im.naturalWidth,h/im.naturalHeight)*zoom,a=im.naturalWidth*k,b=im.naturalHeight*k;x.drawImage(im,X+(w-a)/2,Y+(h-b)*.2,a,b)}else{x.fillStyle=q.dp;x.fillRect(X,Y,w,h)}x.restore()};
+ const im=$('ph'),has=S.photo&&im.naturalWidth,ph=(X,Y,w,h,r,zoom)=>{x.save();x.beginPath();x.roundRect(X,Y,w,h,r);x.clip();if(has){const k=Math.max(w/im.naturalWidth,h/im.naturalHeight)*zoom,a=im.naturalWidth*k,b=im.naturalHeight*k;x.drawImage(im,X+(w-a)/2,Y+(h-b)*.2,a,b)}else{x.fillStyle=q.dp;x.fillRect(X,Y,w,h);x.fillStyle=q.p2;x.font=`800 ${w*.6}px ${FF}`;x.textAlign='center';x.fillText((S.name.trim()||'이')[0],X+w/2,Y+h/2+w*.21);x.textAlign='left'}x.restore()};
  const cuts=rg?[0,4,8,11,15]:[0,4,4,4,8];let k=t<cuts[1]?0:t<cuts[2]?1:t<cuts[3]?2:3;const u=t-cuts[k],inn=(d,l=.7)=>E((u-d)/l),up=d=>(1-inn(d))*60;
  x.textBaseline='alphabetic';x.fillStyle=[q.p,q.p2,q.dp,q.p][k];x.fillRect(0,0,W,H);const nm=S.name.trim()||'이름';
  if(k===0){{const pv=(1-inn(.25,.8));x.fillStyle=q.p2;x.fillRect(0,880+pv*400,W,400);if(rg){const f=$('top1'),y=pv*400;T_(f.querySelector('strong')?.textContent||'',48,1030+y,800,36,INK);T_(f.querySelector('b')?.textContent||'',48,1120+y,800,86,INK);T_((f.lastChild?.textContent||'')+' 실거래',48,1172+y,500,26,INK)}else T_('전화, 문자, 길찾기 한 번에',48,1090+pv*400,800,44,INK)}ph(372+(1-inn(0,.9))*380,230,300,375,40,1+u*.02);T_(of(),48,110+up(.1),800,38,q.on,inn(.1),480);T_(S.role||'공인중개사',48,160+up(.2),500,30,q.on,inn(.2),480);
@@ -199,7 +199,7 @@ function vframe(x,t){const W=720,H=1280,q=pal(),INK='#151314',W8='#ffffff',FF='P
   T_('국토교통부 실거래 (12월 23일 확인). 매물 광고가 아닙니다.',48,1210,500,24,INK,inn(.6))}
  if(k===2){T_(rg.n,48,190+up(0),800,64,W8,inn(0));T_('거래 많은 단지',48,268+up(.1),800,64,W8,inn(.1));T_('최근 3개월 매매, 전세, 월세 합계',48,322+up(.2),500,28,W8,inn(.2));rg.a.slice(0,5).forEach((z,i)=>{const y=420+i*150,v=E((u-.3-i*.1)/.8);T_(z[0],48,y,700,34,W8,inn(.2+i*.1),470);T_(z[1]+'건',672,y,800,36,W8,inn(.2+i*.1),180,'right');x.save();x.globalAlpha=i?.32:1;x.fillStyle=i?W8:q.p2;x.beginPath();x.roundRect(48,y+20,Math.max(8,624*z[1]/rg.a[0][1]*v),44,8);x.fill();x.restore()});T_('국토교통부 실거래, 집품 집계 (12월 23일 확인)',48,1210,500,24,W8,inn(.6))}
  if(k===3){ph(48,120+up(0),300,380,30,1);T_('궁금한 단지,',48,620+up(.1),800,60,q.on,inn(.1));T_('편하게 물어보세요',48,696+up(.2),800,60,q.on,inn(.2));const v=inn(.35),pu=1+Math.sin(u*5)*.012*(u>1);x.save();x.translate(W/2,820);x.scale(pu,pu);x.globalAlpha=v;x.fillStyle=q.p2;x.beginPath();x.roundRect(-312,-62,624,124,28);x.fill();x.restore();T_(S.mobile||S.tel||'전화번호',W/2,842,800,62,INK,v,560,'center');
-  T_(of(),48,980+up(.5),800,38,q.on,inn(.5));T_(`${S.role||'공인중개사'} ${nm}`,48,1030+up(.55),600,30,q.on,inn(.55));T_('등록번호 '+S.reg,48,1078+up(.6),500,28,q.on,inn(.6));T_('전화 '+S.tel,48,1120+up(.65),500,28,q.on,inn(.65));{const ws=S.addr.split(' ');let l1='';x.font=`500 28px ${FF}`;while(ws.length&&x.measureText(l1+' '+ws[0]).width<W-100)l1+=(l1?' ':'')+ws.shift();T_(l1,48,1162+up(.7),500,28,q.on,inn(.7));T_(ws.join(' '),48,1202+up(.7),500,28,q.on,inn(.7))}}
+  T_(of(),48,980+up(.5),800,38,q.on,inn(.5));T_(`${S.role||'공인중개사'} ${nm}`,48,1030+up(.55),600,30,q.on,inn(.55));T_('등록번호 '+S.reg,48,1078+up(.6),500,28,q.on,inn(.6));T_('전화 '+(S.tel||S.mobile),48,1120+up(.65),500,28,q.on,inn(.65));{const ws=S.addr.split(' ');let l1='';x.font=`500 28px ${FF}`;while(ws.length&&x.measureText(l1+' '+ws[0]).width<W-100)l1+=(l1?' ':'')+ws.shift();T_(l1,48,1162+up(.7),500,28,q.on,inn(.7));T_(ws.join(' '),48,1202+up(.7),500,28,q.on,inn(.7))}}
  if(k!==3&&k!==0)T_(`${of()} ${nm}`,48,1165,700,28,k===2?W8:INK,1);
  if(left)mark(x,W,76)}
 let vr=0,rec=false;const mvx=$('mv').getContext('2d');
@@ -221,7 +221,7 @@ $('ki').onclick=sendCard;
 $('d3').onclick=send;$('msg').oninput=smsBody;
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpn').textContent='복사했어요. 카톡 대화창에 붙여넣으세요.'}catch{$('msg').select();$('cpn').textContent='자동 복사가 막혀 있어요. 선택된 글을 길게 눌러 복사하세요.'}};
 let CP='',dn=null,db=null,as=null,rows={},busy=false,ready=false;window.claude?.use?.('downloads').then(x=>dn=x).catch(()=>{});
-if(BAKED){$('edit').hidden=$('pw').hidden=true}else{
+if(BAKED){$('edit').hidden=true}else{
  const off=m=>{$('cs').textContent=m;$('cr').hidden=true},t0=setTimeout(()=>off('저장소에 연결되지 않았어요. 지금은 이 기기에만 저장돼요.'),10000);
  (async()=>{try{as=await window.claude?.use?.('assets')}catch{}})();
  if(WEB){clearTimeout(t0);off('적은 내용은 이 휴대폰에 자동으로 저장돼요.');$('nw1').hidden=false}else (async()=>{try{db=await window.claude?.use?.('db');const us=await window.claude?.use?.('user');if(!db||!us)throw 0;const id=await us.id();if(!id)throw 0;CP='data/users/'+id;
@@ -244,36 +244,45 @@ const tel=v=>{const d=v.replace(/\D/g,'');return d.length===11?d.replace(/(\d{3}
 /* 클로드 없이 휴대폰 안에서 글자와 얼굴 찾기 */
 const CDN='https://cdn.jsdelivr.net/npm/',lib=u=>new Promise((r,j)=>{const x=document.createElement('script');x.src=CDN+u;x.onload=r;x.onerror=()=>j({code:'web'});document.head.append(x)});
 const SUR='김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용예경봉사부';
-const NOTN=/부동산|아파트|대표|매매|전세|월세|상담|토지|상가|빌딩|전문|투자|재개발|재건축|분양|문의|전화|팩스|주소|사무|공인|중개|소장|이사|실장|부장|과장|팀장/;
-function parseCard(txt){const o={},L_=txt.split('\n').map(x=>x.replace(/[|｜]/g,' ').replace(/\s+/g,' ').trim()).filter(x=>x.length>1),all=L_.join('\n');
+const NOTN=/예약|약제|컨설|설팅|인스타|스타그|그램|번호|휴대|블로그|카톡|카카오|유튜브|주소|등록|환영|친절|정직|신뢰|감사|명함|빌라|주택|오피스|역세권|부동산|아파트|대표|매매|전세|월세|상담|토지|상가|빌딩|전문|투자|재개발|재건축|분양|문의|전화|팩스|주소|사무|공인|중개|소장|이사|실장|부장|과장|팀장/;
+function parseCard(txt){const o={},L_=txt.split('\n').map(x=>x.replace(/[|｜]/g,' ').replace(/\s+/g,' ').replace(/([가-힣])\s\1(?=[가-힣])/g,(m,c)=>c==='사'?m:c).trim()).filter(x=>x.length>1),all=L_.join('\n');
  const reg=all.match(/(?<!\d)(\d{5})\s*[-–—~.]\s*(\d{4})\s*[-–—~.]\s*(\d{5})(?!\d)/);if(reg)o.reg=reg.slice(1).join('-');
  const rest=all.replace(/\d{5}\s*[-–—~.]\s*\d{4}\s*[-–—~.]\s*\d{5}/g,' ').replace(/(?<!\d)\d{3}\s*-\s*\d{2}\s*-\s*\d{5}(?!\d)/g,' ');
- for(const ln of rest.split('\n')){let land=0;for(const m of ln.matchAll(/(?<!\d)(0\d{1,2})[\s).\-–·]*(\d{3,4})[\s.\-–·]*(\d{4})(?!\d)/g)){const v=m.slice(1).join('-'),pre=ln.slice(Math.max(0,m.index-7),m.index);if(/^01\d/.test(m[1])){o.mobile||=v;continue}
-   if(/F|팩|f/.test(pre)||(land&&!/T|전화|t/.test(pre)))o.fax||=v;else o.tel||=v;land++}}
- const ml=all.replace(/\s*@\s*/g,'@').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(ml)o.mail=ml[0];
+ for(const ln of rest.replace(/\+\s*82[\s.\-)]*\(?0?\)?\s*(?=\d)/g,'0').split('\n')){let land=0;for(const m of ln.matchAll(/(?<!\d)(0\d{1,2})[\s).\-–·]*(\d{3,4})[\s.\-–·]*(\d{4})(?!\d)/g)){const v=m.slice(1).join('-'),pre=ln.slice(Math.max(0,m.index-7),m.index);if(/^01\d/.test(m[1])){o.mobile||=v;continue}
+   if(/(^|[^A-Za-z가-힣])(F|FAX|FX|팩스?|팩시밀리)[^A-Za-z가-힣]*$/i.test(pre)||(land&&!/T|전화|t|직통|대표/.test(pre)))o.fax||=v;else o.tel||=v;land++}}
+ const ml=all.replace(/\s*@\s*/g,'@').replace(/([a-z][\w.]{2,}) (\w{1,2}@)/gi,'$1$2').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(ml)o.mail=ml[0];
  const SI=/(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주)/,bad=/@|\d{3,4}[\s.-]+\d{4}|등록|전화|팩스|www|http/i;
  let ai=L_.findIndex(x=>SI.test(x)&&/(구|시|군|로|길|동)/.test(x)&&/\d/.test(x)&&!/@/.test(x)&&!/부동산|사무소/.test(x.replace(/상가.*/,'')));if(ai<0)ai=L_.findIndex(x=>/[가-힣]+(로|길)\s*\d+/.test(x)&&!bad.test(x));
- if(ai>=0){let a=L_[ai];const m=a.match(SI);if(m)a=a.slice(m.index);else{let pre='';for(let q=ai-1;q>=Math.max(0,ai-4);q--){const h=L_[q].replace(/[^가-힣]/g,'');if(h.length>4)break;const z=h.match(SI);if(z&&z[0]===h){a=h+' '+pre+a;break}pre=h.length===1?h+pre:pre}a=a.replace(/^[가-힣]\s+(?=[가-힣]+(시|군|구))/,'')}a=a.replace(/^.*?주소\s*[:.]?\s*/,'').replace(/\s*(T|TEL|전화|H\.?P|M)[.:\s]*0\d.*$/i,'');const nx=L_[ai+1];if(nx&&!bad.test(nx)&&/[가-힣]/.test(nx)&&/호|층|상가|빌딩|타워|단지|아파트|\d동/.test(nx)&&!/공인중개|부동산/.test(nx))a+=' '+nx;o.addr=a.replace(/([가-힣]로)\s*(\d{2,3})\d\s+(\d+)(?=\s|,|\(|$)/,'$1 $2길 $3').trim();
+ if(ai>=0){let a=L_[ai];const m=a.match(SI);if(m)a=a.slice(m.index);else{let pre='';for(let q=ai-1;q>=Math.max(0,ai-4);q--){const h=L_[q].replace(/[^가-힣]/g,'');if(h.length>4)break;const z=h.match(SI);if(z&&z[0]===h){a=h+' '+pre+a;break}pre=h.length===1?h+pre:pre}a=a.replace(/^[가-힣]\s+(?=[가-힣]+(시|군|구))/,'')}a=a.replace(/^.*?주소\s*[:.]?\s*/,'').replace(/\s*(T|TEL|전화|H\.?P|M)[.:\s]*0\d.*$/i,'');const nx=L_[ai+1];if(nx&&!bad.test(nx)&&/[가-힣]/.test(nx)&&/호|층|상가|빌딩|타워|단지|아파트|\d동/.test(nx)&&!/공인중개|부동산/.test(nx))a+=' '+nx;const pd=(nx||'').match(/^\(([가-힣]+\d?동)\)/);if(pd&&!a.includes(pd[1]))a+=' ('+pd[1]+')';o.addr=a.replace(/([가-힣]로)\s*(\d{2,3})\d\s+(\d+)(?=\s|,|\(|$)/,'$1 $2길 $3').trim();
   const d=o.addr.match(/(?:^|[\s(])([가-힣]{1,4}\d?동)(?=[\s),\d]|$)/);if(d)o.dong=d[1];const ap=o.addr.match(/([가-힣A-Za-z0-9]{4,})\s*(?:아파트)?\s*(?:단지\s*내\s*)?상가/);if(ap&&!/(로|길)$/.test(ap[1]))o.apt=ap[1]}
  const used=new Set(ai>=0?[ai,o.addr.includes(L_[ai+1]||'\0')?ai+1:ai]:[]),free=L_.map((x,i)=>[x,i]).filter(x=>!used.has(x[1])&&!/@/.test(x[0]));
- const tidy=x=>x.split(' ').reduce((a,w)=>a.length||(/[가-힣]/.test(w)&&!(w.length<4&&/[^가-힣]/.test(w)))?[...a,w]:a,[]).join(' ').replace(/[^가-힣A-Za-z0-9&()\s]+$/,'').trim();
+ const tidy=x=>x.replace(/^\([가-힣]+\d?동\)\s*/,'').replace(/^\s*\(?[\s주]*\)(?=[가-힣])/,m=>/주/.test(m)?'(주)':'').replace(/^[^가-힣A-Za-z0-9(]+/,'').replace(/^[가-힣]\s+(?=[가-힣]{4})/,'').split(' ').reduce((a,w)=>a.length||(/[가-힣]/.test(w)&&!(w.length<4&&/[^가-힣]/.test(w)))?[...a,w]:a,[]).join(' ').replace(/[^가-힣A-Za-z0-9&()\s]+$/,'').trim();
  const joined=x=>x.replace(/\s/g,'');let of_=free.find(x=>/사무소|부동산중개/.test(joined(x[0]))&&joined(x[0]).replace(/[^가-힣]/g,'').replace(/공?인?중?개사|사무소/g,'').length>1)||free.find(x=>/부동산/.test(joined(x[0]))&&joined(x[0]).length<22)||free.find(x=>/공인중개사/.test(x[0])&&joined(x[0]).replace(/대표|소속|개업|공인중개사|[^가-힣]/g,'').length>1&&!new RegExp('^['+SUR+'][가-힣]{1,3}$').test(joined(x[0]).replace(/대표|소속|개업|공인중개사|[^가-힣]/g,'')));
  if(of_){let v=tidy(of_[0]);if(!/사무소/.test(v)){const n=free.find(x=>Math.abs(x[1]-of_[1])===1&&/^공인중개사사무소$/.test(joined(x[0]).replace(/[^가-힣]/g,'')));if(n)v+='공인중개사사무소'}o.full=v.replace(/공인중개사\s+사무소/,'공인중개사사무소').replace(/\s*(대표|등록).*$/,'').trim();for(const w of(o.addr||'').match(/[가-힣]+동/g)||[])for(let n=2;n<=w.length;n++){const t=w.slice(-n);o.full=o.full.replace(t.slice(0,-1)+'통',t)}const ad=o.addr||'';for(const t of ad.match(/[가-힣]동(?=[가-힣])/g)||[])o.full=o.full.replace(t[0]+'통',t)}
- const nmOk=v=>v.length>=2&&v.length<=4&&SUR.includes(v[0])&&!NOTN.test(v)&&!/^[고공궁][이인]?[주조중]|^고이|^공이|중개|개사/.test(v);
- for(const[x,i]of free){if(of_&&i===of_[1])continue;const h=x.replace(/[^가-힣\s]/g,' ').trim(),one=joined(h);if(nmOk(one)&&one.length<=4&&!/\d/.test(x)&&!/[가-힣]\s*[^가-힣\s]+\s*[가-힣]/.test(x)){o.name=one;break}}
- if(!o.name)for(const[x]of free){const h=x.replace(/[^가-힣\s]/g,' ').replace(/\s+/g,' ').trim(),m=h.match(/(?:대표|소장|공인중개사|중개사|이사|실장)\s((?:[가-힣]\s?){2,4})$/)||h.match(/^((?:[가-힣]\s?){2,4}?)\s(?:대표|소장|공인중개사|이사|실장)/);if(m&&nmOk(joined(m[1]))){o.name=joined(m[1]);break}}
- const rl=free.map(x=>o.name?joined(x[0]).replace(o.name,''):joined(x[0])).find(x=>/^[^가-힣]*(대표|소속|개업)?[^가-힣]*(공인중개사|소장|대표)[^가-힣]*$/.test(x));if(rl)o.role=(/대표/.test(rl)?'대표 ':/소속/.test(rl)?'소속 ':'')+(/공인중개사/.test(rl)?'공인중개사':/소장/.test(rl)?'소장':'공인중개사');
- const url=(k,r)=>{const m=all.replace(/\s*([./])\s*/g,'$1').match(r);if(m)o[k]=m[0]};url('blog',/blog\.naver\.com\/[\w-]+/i);url('youtube',/youtube\.com\/[@\w/-]+/i);url('insta',/instagram\.com\/[\w.]+/i);url('kakao',/open\.kakao\.com\/o\/\w+/i);return o}
+ if(o.full&&/^(부동산중개|부동산|부동산공인중개사사무소|공인중개사사무소)$/.test(joined(o.full))){const n=free.filter(x=>x[1]<of_[1]&&of_[1]-x[1]<3&&/^[가-힣A-Za-z0-9\s]{2,12}$/.test(x[0])&&/[가-힣]{2}/.test(x[0])&&!/대표|소장|공인|전문|매매|상담/.test(x[0])).pop();if(n)o.full=n[0].trim()+' '+o.full}
+ const nmOk=v=>v.length>=2&&v.length<=4&&SUR.includes(v[0])&&!NOTN.test(v)&&!/^[고공궁][이인]?[주조중]|^고이|^공이|중개|개사|사고|고이|도사|이조$|이주$|[으느므르흐]/.test(v);
+ for(const[x]of free){const h=x.replace(/[^가-힣\s]/g,' ').replace(/\s+/g,' ').trim(),m=h.match(/(?:대표|소장|공인중개사|중개사|이사|실장)\s((?:[가-힣]\s?){2,4})$/)||h.match(/^((?:[가-힣]\s?){2,4}?)\s(?:대표|소장|소속|공인중개사|이사|실장)/);if(m&&nmOk(joined(m[1]))){o.name=joined(m[1]);break}}
+ if(!o.name)for(const[x,i]of free){if(of_&&i===of_[1])continue;const h=x.replace(/[^가-힣\s]/g,' ').trim(),one=joined(h);if(nmOk(one)&&one.length<=4&&!/\d/.test(x)&&!/[가-힣]\s*[^가-힣\s]+\s*[가-힣]/.test(x)){o.name=one;break}}
+ const rt=free.filter(x=>!(of_&&x[1]===of_[1])).map(x=>joined(x[0])).join('\n').replace(/공인중개사사무소/g,'');
+ if(/소속공인중개사/.test(rt))o.role='소속 공인중개사';else if(/대표이사/.test(rt))o.role='대표이사 공인중개사';else if(/대표(?!전화|번호)/.test(rt))o.role='대표 공인중개사';else if(/소장/.test(rt))o.role='소장';else if(/공인중개사/.test(rt))o.role='공인중개사';
+ const url=(k,r)=>{const m=all.replace(/\s*([./])\s*/g,'$1').match(r);if(m)o[k]=m[0]};url('blog',/blog\.naver\.com\/[\w-]+/i);url('youtube',/youtube\.com\/[@\w/-]+/i);url('insta',/instagram\.com\/[\w.]+/i);if(!o.insta){const m=all.match(/(?:^|\n|\s)@([A-Za-z0-9_.]{4,30})(?=\s|$)/);if(m&&(/인스타|insta/i.test(all)||!/@/.test(o.mail||'')))o.insta='instagram.com/'+m[1].toLowerCase()}url('kakao',/open\.kakao\.com\/o\/\w+/i);return o}
+const okReg=(g,a)=>{const M={서울:'11',부산:'26',대구:'27',인천:'28',광주:'29',대전:'30',울산:'31',세종:'36',경기:'41',강원:'42|51',충북:'43',충남:'44',전북:'45|52',전남:'46',경북:'47',경남:'48',제주:'50'},k=Object.keys(M).find(x=>(a||'').startsWith(x));return k?new RegExp('^('+M[k]+')').test(g):true};
 async function ocrCard(fs){if(!window.Tesseract)await lib('tesseract.js@5.1.1/dist/tesseract.min.js');
- const ims=[];for(const f of fs)ims.push(await load(f));const w=await Tesseract.createWorker(['kor','eng'],1);let r={};const has=x=>['name','full','mobile','tel','reg','addr'].filter(k=>x[k]).length;
- try{const PS=[[1500,'11'],[2100,'11'],[1800,'3'],[2400,'11'],[1700,'11',1]],got=[];for(let n=0;n<PS.length;n++){note(`명함을 읽고 있어요. ${n+1}/${PS.length}번째 확인 중이에요.`);let t='';if(PS[n][2])await w.reinitialize('kor');await w.setParameters({tessedit_pageseg_mode:PS[n][1],preserve_interword_spaces:'1'});
-   for(const m of ims){const z=PS[n][0]/Math.max(m.naturalWidth,m.naturalHeight),c=document.createElement('canvas');c.width=m.naturalWidth*z;c.height=m.naturalHeight*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.filter='grayscale(1)';x.drawImage(m,0,0,c.width,c.height);t+=(await w.recognize(c,{rotateAuto:PS[n][1]==='3'})).data.text+'\n'}{const q=parseCard(t);got.push(PS[n][2]?{name:q.name,full:q.full}:q)}}
+ const ims=[];for(const f of fs)try{ims.push(await load(f))}catch{throw{code:'image_rejected'}}const w=await Tesseract.createWorker(['kor','eng'],1);let r={};const has=x=>['name','full','mobile','tel','reg','addr'].filter(k=>x[k]).length;
+ try{const got=[];let turn=0,step=0,ht=0;
+  const canv=(m,size,deg)=>{const z=size/Math.max(m.naturalWidth,m.naturalHeight),w0=m.naturalWidth*z,h0=m.naturalHeight*z,c=document.createElement('canvas'),q=deg%180;c.width=q?h0:w0;c.height=q?w0:h0;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(m,-w0/2,-h0/2,w0,h0);x.setTransform(1,0,0,1,0,0);
+   const im=x.getImageData(0,0,c.width,c.height),d=im.data;let sum=0,n=0;for(let i=0;i<d.length;i+=404){sum+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const dark=sum/n<105;for(let i=0;i<d.length;i+=4){const v=dark?255-Math.max(d[i],d[i+1],d[i+2]):d[i]*.3+d[i+1]*.59+d[i+2]*.11;d[i]=d[i+1]=d[i+2]=v}x.putImageData(im,0,0);return c};
+  const read=async(size,psm,deg)=>{note(`명함을 읽고 있어요. ${++step}번째 확인 중이에요.`);await w.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1',textord_tabfind_vertical_text:'0'});let t='';for(const m of ims){const d=(await w.recognize(canv(m,size,deg),{rotateAuto:psm==='4'})).data;t+=d.text+'\n';if(!ht){const hs=(d.lines||[]).filter(l=>l.confidence>55&&l.text.trim().length>4).map(l=>l.bbox.y1-l.bbox.y0).sort((a,b)=>a-b);if(hs.length)ht=hs[hs.length>>1]}}return parseCard(t)};
+  got.push(await read(1500,'11',0));
+  if(has(got[0])<3){let best=has(got[0]);for(const g of[90,270,180]){ht=0;const q=await read(1500,'11',g);if(has(q)>best){best=has(q);turn=g;got[0]=q}if(best>=4)break}}
+  if(has(got[0])<3)ht=0;const base=Math.max(800,Math.min(3200,ht?1500*28/ht:1500)),PS=[[base,'6'],[base,'11'],[base*1.4,'4'],[base*1.4,'11'],[base*.8,'6'],[base*1.1,'6',1]];
+  for(const[z,p,k]of PS){if(k)await w.reinitialize('kor');const q=await read(Math.round(z),p,turn);got.push(k?{name:q.name,full:q.full,addr:q.addr}:q);if(got.length===3&&Math.max(...got.map(has))<4)got.push(await read(3200,'11',turn))}
   /* 여러 번 읽은 값 가운데 가장 자주 나온 것 */
-  for(const k of new Set(got.flatMap(x=>Object.keys(x)))){const v=got.map(x=>x[k]).filter(Boolean),n={};v.forEach(x=>n[x]=(n[x]||0)+1);const sc=x=>n[x]*10+(k==='name'?(x.length===3?12:0):0)+(k==='addr'?(/^(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충|전|경|제주)/.test(x)?15:0)+Math.min(9,x.length/8):0);r[k]=[...new Set(v)].sort((a,b)=>sc(b)-sc(a))[0]}
-  if(r.full){const T='공인중개사사무소',core=x=>x.replace(T,'').trim(),all=got.map(x=>x.full).filter(Boolean),tail=all.some(x=>x.includes(T));let c=core(r.full);for(const x of all)if(core(x).endsWith(c)&&core(x).length<=c.length+3&&core(x).length>c.length)c=core(x);r.full=tail&&!/사무소$/.test(c)?(/\s/.test(r.full)&&r.full.includes(' '+T)?c+' '+T:c+T):c}
+  r.turn=turn;for(const k of new Set(got.flatMap(x=>Object.keys(x)))){const v=got.map(x=>x[k]).filter(Boolean),n={};v.forEach(x=>n[x]=(n[x]||0)+1);const sc=x=>n[x]*10+(k==='name'?(x.length===3?12:0):0)+(k==='mail'||k==='blog'?x.length*1.6:0)+(k==='full'?(/^[가-힣(]/.test(x)?8:0)+(/사무소$|중개법인$/.test(x)?8:0):0)+(k==='addr'?(/^(서울|경기|인천|부산|대구|광주|대전|울산|세종|강원|충|전|경|제주)/.test(x)?15:0)+Math.min(9,x.length/8)+(/\d\s*(층|호)/.test(x)?12:0)-(/[A-Za-z=~|]{2,}|\s-\s|=/.test(x)?25:0):0)+(k==='reg'?(okReg(x,r.addr||got.map(q=>q.addr).find(Boolean))?25:0):0);r[k]=[...new Set(v)].sort((a,b)=>sc(b)-sc(a))[0];if(v.length>1&&n[r[k]]/v.length<.6)(r.unsure||=[]).push(k)}
+  if(r.addr)r.addr=r.addr.replace(/센팀/g,'센텀');if(r.full){const T='공인중개사사무소',core=x=>x.replace(T,'').trim(),all=got.map(x=>x.full).filter(Boolean),tail=all.some(x=>x.includes(T));let c=core(r.full);for(const x of all)if(all.filter(y=>core(y)===core(x)).length>1&&core(x).endsWith(c)&&core(x).length<=c.length+3&&core(x).length>c.length)c=core(x);r.full=tail&&!/사무소$/.test(c)?(/\s/.test(r.full)&&r.full.includes(' '+T)?c+' '+T:c+T):c}
  }finally{w.terminate()}
  try{if(!window.faceapi)await lib('@vladmandic/face-api@1.7.15/dist/face-api.js');const N=faceapi.nets.tinyFaceDetector;if(!N.isLoaded)await N.loadFromUri(CDN+'@vladmandic/face-api@1.7.15/model');
-  for(let i=0;i<ims.length&&!r.photo;i++){const m=ims[i],d=await faceapi.detectSingleFace(m,new faceapi.TinyFaceDetectorOptions({inputSize:608,scoreThreshold:.45}));if(d){const W=m.naturalWidth,H=m.naturalHeight,b=d.box,wd=b.width*1.6,hg=wd*1.25,x=Math.max(0,b.x+b.width/2-wd/2),y=Math.max(0,b.y-b.height*.5);r.photo={image:i,box:[x/W,y/H,Math.min(wd,W-x)/W,Math.min(hg,H-y)/H]}}}}catch{}
+  for(let i=0;i<ims.length&&!r.photo&&!r.turn;i++){const m=ims[i],d=await faceapi.detectSingleFace(m,new faceapi.TinyFaceDetectorOptions({inputSize:608,scoreThreshold:.45}));if(d){const W=m.naturalWidth,H=m.naturalHeight,b=d.box,wd=b.width*1.6,hg=wd*1.25,x=Math.max(0,b.x+b.width/2-wd/2),y=Math.max(0,b.y-b.height*.5);r.photo={image:i,box:[x/W,y/H,Math.min(wd,W-x)/W,Math.min(hg,H-y)/H]}}}}catch{}
  return r}
 async function readCard(fs){const st=$('as');if(!WEB&&!sm){note('클로드에 연결하는 중이에요. 잠시 뒤 다시 올려 주세요.',0,6000);return}
  $('fcl').classList.add('wait');$('un').hidden=true;note(WEB?'명함을 읽고 있어요. 처음에는 읽기 도구를 받느라 1분쯤 걸려요.':'명함을 읽고 있어요. 1분쯤 걸릴 수 있어요.');
@@ -284,9 +293,9 @@ async function readCard(fs){const st=$('as');if(!WEB&&!sm){note('클로드에 �
   prev={...S};const same=!S.name.trim()||S.name===got.name,n=same?{...S,...got}:{...D,color:S.color,say:S.say,...got};n.k1=n.k2=false;
   let pic='';const b=r.photo?.box,m0=fs[r.photo?.image|0];
   if(Array.isArray(b)&&b.length===4&&b.every(v=>typeof v==='number'&&v>=0&&v<=1)&&m0){const m=await load(m0),w=Math.min(b[2],1-b[0])*m.naturalWidth,h=Math.min(b[3],1-b[1])*m.naturalHeight;if(w>90&&h>90){const c=document.createElement('canvas'),z=Math.min(1,900/h);c.width=w*z;c.height=h*z;c.getContext('2d').drawImage(m,b[0]*m.naturalWidth,b[1]*m.naturalHeight,w,h,0,0,c.width,c.height);n.photo=c.toDataURL('image/jpeg',.9);n.photoId='';pic=h<700?' 사진은 명함에서 잘라 와서 흐릴 수 있어요. 원본이 있으면 바꿔 주세요.':' 사진도 넣었어요.'}}
-  swap(n);const need=[['name','성명'],['full','사무소 명칭'],['reg','등록번호'],['addr','소재지'],['tel','사무실 전화']].filter(x=>!S[x[0]].trim()).map(x=>x[1]);
-  st.textContent=`${Object.keys(got).length}칸을 채웠어요. 등록증과 맞는지 꼭 확인해 주세요.${need.length?' 명함에 없던 칸: '+need.join(', ')+'.':''}${pic}`;$('un').hidden=false;$('ed').close();go(0);stop(false);note(st.textContent,1,14000)
- }catch(e){const m=({not_granted:'클로드 사용을 허용해야 자동으로 읽을 수 있어요.',images_unavailable:'지금 화면에서는 이미지를 읽을 수 없어요. 직접 적어 주세요.',rate_limited:'지금은 사용량이 많아요. 잠시 뒤 다시 올려 주세요.',image_rejected:'이 사진은 읽을 수 없어요. JPG나 PNG 사진으로 올려 주세요.'})[e?.code]||(WEB?'명함을 읽지 못했어요. 인터넷 연결을 확인하고 다시 올려 주세요.':'명함을 읽지 못했어요. 다시 올려 주세요.');note(m,0,9000)}
+  swap(n);const need=[['name','성명'],['full','사무소 명칭'],['reg','등록번호'],['addr','소재지'],['tel','전화번호']].filter(x=>!(S[x[0]]||(x[0]==='tel'?S.mobile:'')).trim()).map(x=>x[1]);
+  st.textContent=`${Object.keys(got).length}칸을 채웠어요. 등록증과 맞는지 꼭 확인해 주세요.${r.unsure?.length?' 특히 '+r.unsure.map(k=>({name:'이름',full:'사무소 명칭',addr:'주소',reg:'등록번호',mobile:'휴대폰',tel:'전화',fax:'팩스',mail:'이메일',role:'직함'})[k]).filter(Boolean).join(', ')+'을 다시 봐 주세요.':''}${need.length?' 명함에 없던 칸: '+need.join(', ')+'.':''}${pic}`;$('un').hidden=false;$('ed').close();go(0);stop(false);note(st.textContent,1,14000)
+ }catch(e){const m=({not_granted:'클로드 사용을 허용해야 자동으로 읽을 수 있어요.',images_unavailable:'지금 화면에서는 이미지를 읽을 수 없어요. 직접 적어 주세요.',rate_limited:'지금은 사용량이 많아요. 잠시 뒤 다시 올려 주세요.',image_rejected:'이 사진은 열 수 없는 형식이에요. 명함을 화면 캡처해서 올려 주세요.'})[e?.code]||(WEB?'읽기 도구를 받지 못했어요. 카톡 안에서 열었다면 크롬으로 열고, 와이파이에서 다시 올려 주세요.':'명함을 읽지 못했어요. 다시 올려 주세요.');note(m,0,9000)}
  finally{$('fcl').classList.remove('wait');$('fc').value=''}}
 $('fc').onchange=e=>{const f=[...e.target.files].slice(0,2);if(f.length)readCard(f)};
 $('un').onclick=()=>{const made=S.cid&&prev&&S.cid!==prev.cid?S.cid:'';if(prev)swap(prev,!prev.dt);if(made&&db)db.doc(CP+'/'+made).delete().catch(()=>{});prev=null;$('un').hidden=true;$('as').textContent='자동 작성 전으로 되돌렸어요.'};
@@ -321,7 +330,7 @@ for(const k of['k1','k2'])$(k).onchange=e=>{S[k]=e.target.checked;save();law()};
 function form(){$('k1').checked=S.k1;$('k2').checked=S.k2;$('fs').innerHTML=F.map(([k,n])=>`<label for="f-${k}">${n}${k==='say'?`<textarea id="f-${k}" rows="3">${esc(S[k])}</textarea>`:`<input id="f-${k}" value="${esc(S[k])}" placeholder="${H[k]||''}">`}</label>`).join('');sw()}
 $('fs').oninput=e=>{const k=e.target.id.slice(2);S[k]=e.target.value;save();draw();if(/addr|dong|apt/.test(k))region()};
 const edit=k=>{form();open('ed');if(k)$('f-'+k).focus()};
-$('edit').onclick=()=>edit();$('pw').onclick=()=>$('fc').click();for(const b of[$('d1'),$('d2'),$('act')])b.addEventListener('click',e=>{const h=e.target.closest('a')?.getAttribute('href')||'';if((/^(tel|sms):$/.test(h)&&!num(S.mobile))||(/map\.naver/.test(h)&&!S.addr.trim())){e.preventDefault();edit(/map/.test(h)?'addr':'mobile')}});$('sns').onclick=e=>{const b=e.target.closest('[data-k]');if(b)edit(b.dataset.k)};
+$('edit').onclick=()=>edit();$('pw').onclick=()=>BAKED?0:$(S.name.trim()?'fph':'fc').click();for(const b of[$('d1'),$('d2'),$('act')])b.addEventListener('click',e=>{const h=e.target.closest('a')?.getAttribute('href')||'';if((/^(tel|sms):$/.test(h)&&!num(S.mobile))||(/map\.naver/.test(h)&&!S.addr.trim())){e.preventDefault();edit(/map/.test(h)?'addr':'mobile')}});$('sns').onclick=e=>{const b=e.target.closest('[data-k]');if(b)edit(b.dataset.k)};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
 $('fph').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image;im.onload=()=>{const r=Math.min(1,900/im.height),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.85);S.photoId='';$('vd').hidden=$('ai').hidden=true;$('vd').pause();pic();save()};im.src=URL.createObjectURL(f)};
