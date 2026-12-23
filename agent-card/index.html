@@ -108,6 +108,7 @@ dialog{border:0;padding:0;width:100%;max-width:480px;max-height:88dvh;margin:aut
 <li><b>법 표시 점검</b>편집 화면의 "확인" 줄을 모두 채워요. 다 채우면 "테스트용" 표시가 사라져요.</li>
 <li><b>카톡으로 보내기</b>아래 "명함 보내기"를 눌러요. <span data-cl>"이미지 저장하고 글 복사"를 누른 뒤 카톡 대화창에서 앨범 사진을 보내고, 글을 붙여넣어요.</span><span data-w>"카톡으로 명함 보내기"를 누르고 카카오톡과 받을 사람을 골라요. 명함 이미지가 함께 가요.</span></li>
 <li><b>움직이는 명함 보내기</b>"명함 보내기"에서 "움직이는 명함"을 누르고 15초 기다리면 영상이 만들어져요.</li>
+<li><b>내 사무소 링크 만들기</b>손님이 누르면 바로 열리는 주소예요. 깃허브(github.com)에 가입하고 <b style="display:inline;font-size:inherit">card</b>라는 공개 저장소를 만들어요. 편집의 "깃허브 명함 주소"에 https://내아이디.github.io/card/ 를 적고, 맨 아래 1번과 2번 파일을 받아 저장소에 올려요. Settings, Pages에서 main을 고르고 Save를 누르면 몇 분 뒤 열려요.</li>
 <li><b>다른 소장님 명함</b><span data-cl>편집 맨 아래 "새 명함 만들기"를 누르면 빈 명함에서 다시 시작해요.</span><span data-w>같은 링크를 드리면 돼요. 소장님 휴대폰에서는 빈 명함으로 열리고, 적은 내용은 그 휴대폰에만 남아요.</span></li></ol>
 <button class="pri" id="hg" style="width:100%;border:0;border-radius:14px;min-height:52px;font-weight:700;background:var(--p);color:var(--on)">명함 만들기 시작</button></div></dialog>
 <dialog id="ed" aria-label="명함 편집"><div class="in"><div class="hd"><h2>내 명함 만들기</h2><span style="display:flex;gap:6px"><button id="hb">사용방법</button><button data-x>완료</button></span></div>
@@ -123,7 +124,7 @@ const SRC=document.body.cloneNode(true);
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const F=[['name','이름'],['full','등록증에 적힌 사무소 명칭'],['role','직함'],['mobile','휴대폰'],['tel','사무실 전화'],['fax','팩스'],['mail','이메일'],['addr','사무소 소재지'],['dong','사무소 동네 (예: 신월동)'],['apt','먼저 보여줄 단지'],['reg','등록번호'],['say','소개 문구 (한 줄에 하나씩)'],['link','깃허브 명함 주소 (카톡 이미지에 필요)'],['blog','블로그 주소'],['youtube','유튜브 주소'],['insta','인스타그램 주소'],['tiktok','틱톡 주소'],['kakao','카카오톡 오픈채팅 주소'],['threads','스레드 주소']];
 const D={name:'',full:'',role:'',mobile:'',tel:'',fax:'',mail:'',addr:'',dong:'',apt:'',reg:'',say:'우리 동네 집 찾으세요?\n이번 실거래, 여기서 보세요',link:'',blog:'',youtube:'',insta:'',tiktok:'',kakao:'',threads:'',color:'#d9261c',k1:false,k2:false};
-const H={name:'등록증에 적힌 성명',full:'예: ○○공인중개사사무소',role:'예: 대표 공인중개사',mobile:'010-0000-0000',tel:'구청에 신고한 번호',addr:'예: 서울 양천구 남부순환로83길 17',dong:'이 동네 아파트가 맨 앞에 나와요',apt:'단지 이름 일부만 적어도 돼요',reg:'00000-0000-00000',blog:'blog.naver.com/아이디',youtube:'youtube.com/@채널',insta:'instagram.com/아이디',tiktok:'tiktok.com/@아이디',kakao:'open.kakao.com/o/…',threads:'threads.com/@아이디',link:'https://아이디.github.io/저장소이름/'};
+const H={name:'등록증에 적힌 성명',full:'예: ○○공인중개사사무소',role:'예: 대표 공인중개사',mobile:'010-0000-0000',tel:'구청에 신고한 번호',addr:'예: 서울 양천구 남부순환로83길 17',dong:'이 동네 아파트가 맨 앞에 나와요',apt:'단지 이름 일부만 적어도 돼요',reg:'00000-0000-00000',blog:'blog.naver.com/아이디',youtube:'youtube.com/@채널',insta:'instagram.com/아이디',tiktok:'tiktok.com/@아이디',kakao:'open.kakao.com/o/…',threads:'threads.com/@아이디',link:'https://내아이디.github.io/card/'};
 const K='card-v2';let S={...D};if(BAKED)S={...D,...BAKED};else try{S={...D,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
 const keep=()=>{if(!BAKED)try{localStorage.setItem(K,JSON.stringify(S))}catch{}},save=()=>{S.dt=1;keep();queue()};
 let qt=0;const queue=()=>{if(BAKED)return;clearTimeout(qt);qt=setTimeout(()=>flush(),1200)};
