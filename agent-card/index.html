@@ -159,7 +159,8 @@ function law(){
  $('lw2').innerHTML=`<b>공인중개사법 표시 점검, 남은 것 ${no.length}개</b><ul>${li(c)}</ul>`;
  $('lw1').hidden=!no.length;$('lw1').innerHTML=`<b>지금은 테스트용이에요. 아래를 채우면 '테스트' 표시가 사라져요</b><ul>${li(no)}</ul>`;
  left=no.length;return left}
-const cardUrl=()=>BAKED?location.href.split('#')[0]:web(S.link);
+const own=u=>/bujaju2104\.github\.io\/agent-card\/?(index\.html)?([?#].*)?$/i.test(u)?'':u;
+const cardUrl=()=>BAKED?location.href.split('#')[0]:own(web(S.link));
 const text=()=>(left?'[테스트용 명함]\n':'')+[`${of()} ${S.name}입니다.`,'',`${S.role}`,`휴대폰 ${S.mobile}`,`전화 ${S.tel}`,S.addr,`등록번호 ${S.reg}`,cardUrl()&&`\n명함과 동네 실거래 보기\n${cardUrl()}`].filter(x=>x!==''||1).filter(x=>x!==false).join('\n').trim();
 const smsBody=()=>$('sm').href='sms:?body='+encodeURIComponent($('msg').value);
 async function kimg(){const q=pal(),W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),nm=S.name.trim()||'이름',F=(w,z)=>`${w} ${z}px Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif`;
@@ -265,9 +266,9 @@ async function flush(){if(!db||!ready||busy||!S.dt||!S.name.trim()){if(busy)queu
 async function bake(){const o={};for(const k in D)o[k]=S[k];o.photo=S.photo||'';if(o.photo&&!o.photo.startsWith('data:')){const c=document.createElement('canvas'),m=$('ph');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);o.photo=c.toDataURL('image/jpeg',.88)}
  const b=SRC.cloneNode(true);b.querySelectorAll('script:not(#appjs)').forEach(x=>x.remove());const a=b.querySelector('#appjs');a.textContent=a.textContent.replace('const BAKED=null',()=>'const BAKED='+JSON.stringify(o).replace(/</g,'\\u003c'));
  const t=esc(of()+' '+S.name),d=esc((rg?rg.n+(dg?' '+dg:'')+' 아파트 실거래와 ':'')+'연락처');
- return`<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>${t}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(base())}"><meta property="og:image" content="${esc(base())}card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="${document.querySelector('link[href*=pretendard]').href}"><style>${document.getElementById('st').textContent}</style></head><body>${b.innerHTML}</body></html>`}
+ return`<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>${t}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(base())}"><meta property="og:image" content="${esc(base())}card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="${document.querySelector('link[href*=pretendard]').href}"><style>${document.getElementById('st').textContent}</style></head><body>${b.innerHTML}</body></html>`.split('문멘토프라퍼티 '+'부를 이루는 명함').join('명함')}
 $('ei').onclick=()=>savei($('es'),1);
-const base=()=>{const u=web(S.link);if(!u)return'';const x=new URL(u);x.protocol='https:';x.hash=x.search='';x.pathname=x.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');return x.href};
+const base=()=>{const u=own(web(S.link));if(!u)return'';const x=new URL(u);x.protocol='https:';x.hash=x.search='';x.pathname=x.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');return x.href};
 $('ex').onclick=async()=>{const n=law();if(n){$('es').textContent=`위쪽 점검에서 남은 ${n}개를 먼저 채워 주세요.`;return}if(!base()){$('es').textContent='깃허브 명함 주소를 먼저 적어 주세요. 이 주소가 있어야 카톡에 이미지가 떠요.';$('f-link').focus();return}
  try{await put('index.html',new Blob([await bake()],{type:'text/html'}));$('es').textContent='index.html을 받았어요. 2번 이미지도 받아서 두 파일을 같은 저장소에 함께 올려 주세요.'}catch{$('es').textContent='파일을 저장하지 못했어요. 다시 눌러 저장을 허용해 주세요.'}};
 if(window.__t){window.__bake=bake;window.__vf=t=>{vframe(mvx,t);return $('mv').toDataURL('image/jpeg',.93)};window.__len=vlen}
