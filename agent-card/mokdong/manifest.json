@@ -1,0 +1,21 @@
+{
+ "name": "목동성은부동산공인중개사사무소 임익성",
+ "short_name": "목동성은부동산",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1546d1",
+ "theme_color": "#1546d1",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

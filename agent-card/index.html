@@ -145,7 +145,7 @@ function draw(){
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t==='nm2'?of():S[e.dataset.t]||'직함');
  const nm=S.name.trim()||'이름';$('edit').textContent=S.name.trim()?'편집':'내 명함 만들기';$('nm').innerHTML=(nm.length<5?[...nm]:nm.split(' ')).map(c=>`<span>${esc(c)}</span>`).join('');
  const a='tel:'+num(S.mobile),m='sms:'+num(S.mobile);$('d1').href=a;$('d2').href=m;pic();
- $('act').innerHTML=`<a href="${a}">전화</a><a href="${m}">문자</a><button id="vc">연락처 저장</button><a href="https://map.naver.com/p/search/${encodeURIComponent(S.addr.replace(/ 상가.*/,''))}" target="_blank" rel="noopener">길찾기</a>`;
+ $('act').innerHTML=`<a href="${a}">전화</a><a href="${m}">문자</a><button id="vc">연락처 저장</button><a href="https://map.naver.com/p/search/${encodeURIComponent(S.addr.replace(/\s*(,|\(| 상가).*/,'')/*MAPQ*/)}" target="_blank" rel="noopener">길찾기</a>`;
  $('vc').onclick=vcard;
  $('sns').innerHTML=[['blog','블로그'],['youtube','유튜브'],['insta','인스타그램'],['tiktok','틱톡'],['kakao','카톡 상담'],['threads','스레드']].map(([k,n])=>{const u=web(S[k]);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<small>열기</small></a>`:BAKED?'':`<button data-k="${k}">${n}<small>주소 넣기</small></button>`}).join('');
  $('biz').innerHTML=`<b>${esc(of())}</b>`+[(S.role+' '+S.name).trim()||'성명','등록번호 '+S.reg,'소재지 '+S.addr,'휴대폰 '+S.mobile,'전화 '+S.tel+(S.fax?' / 팩스 '+S.fax:''),S.mail].map(x=>`<div>${esc(x)}</div>`).join('');
